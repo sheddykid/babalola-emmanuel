@@ -67,3 +67,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 /* Spacing for external profile links in Beyond Tech */
 .content-block .project-visit-button{margin-top:10px}
+
+
+/* Persistent indicator for the currently viewed page */
+nav a{position:relative;padding:8px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+nav a[aria-current="page"]::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){nav a::after{transition:none}}
