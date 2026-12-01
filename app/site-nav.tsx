@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const nav = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/journey", label: "Journey" },
   { href: "/projects", label: "Projects" },
@@ -17,7 +18,9 @@ export default function SiteNav() {
   return (
     <nav aria-label="Main navigation">
       {nav.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(item.href + "/");
+        const active = item.href === "/"
+          ? pathname === "/"
+          : pathname === item.href || pathname.startsWith(item.href + "/");
         return (
           <Link
             key={item.href}
