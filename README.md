@@ -1,12 +1,15 @@
 # Babalola Emmanuel — Personal Website
 
-A responsive Next.js personal website with dedicated pages for About, Journey, Projects, Beyond Technology and Contact.
+A responsive personal website built with Next.js App Router and TypeScript.
 
-## Stack
-- Next.js App Router + TypeScript
-- Tailwind CSS and custom responsive styling
-- Lucide icons
-- Supabase client dependency reserved for authenticated admin features
+## Pages
+- Home
+- About
+- Journey
+- Projects
+- Beyond technology / interests
+- Contact
+- Private admin sign-in and protected dashboard
 
 ## Local development
 ```bash
@@ -14,17 +17,17 @@ npm install
 npm run dev
 ```
 
-## Deployment
-Import this repository into Vercel and deploy using the Next.js preset.
+## Deploy
+Connect this repository to Vercel and deploy with the Next.js preset. Set the project root to the repository root.
 
-## Admin setup — required before enabling management
-The `/admin` route is a setup-ready sign-in surface, not a complete CMS. To activate it:
+## Admin authentication
+The private dashboard uses Supabase Auth with cookie-based sessions. Before using it:
 1. Create a Supabase project.
-2. Enable email/password authentication and create the administrator user privately.
+2. Enable Email authentication and create the administrator account yourself.
 3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to Vercel.
-4. Implement server-validated Supabase sessions and Row Level Security policies before connecting editable content tables.
+4. Redeploy.
 
-Do not store service-role keys in browser-exposed environment variables. Do not treat a client-side sign-in response alone as authorization for privileged data.
+The dashboard is protected by server-validated Supabase sessions. Do not expose a Supabase service-role key in client-side environment variables. The current dashboard is a secure foundation; editable CMS content and database-backed management still need to be added before it can manage site content.
 
-## Content notes
-The project descriptions and experience summaries are based on information supplied by the site owner. Update them as projects and experience evolve. No private address, personal phone number or unverified CV is published.
+## Content and privacy
+Content is based on information provided by the site owner. No street address, personal phone number, or unverified CV is published. Review all biography and project details before launch.
