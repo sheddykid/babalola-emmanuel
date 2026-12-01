@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import SiteNav from "./site-nav";
-import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
  title: { default: "Babalola Emmanuel — Engineer & Builder", template: "%s — Babalola Emmanuel" },
  metadataBase: new URL("https://babalola-emmanuel-sheddykid.vercel.app"),
@@ -12,5 +11,5 @@ export const metadata: Metadata = {
  twitter: { card: "summary", title: "Babalola Emmanuel", description: "Engineer. Builder. Curious by nature." }
 };
 export default function RootLayout({children}:{children:React.ReactNode}) {
- return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><header className="site-header"><Link className="wordmark" href="/">BE<span>.</span></Link><SiteNav /><Link className="header-cta" href="/contact">Let’s connect <ArrowUpRight size={14}/></Link></header><main id="main-content">{children}</main><footer className="footer"><div><Link className="wordmark" href="/">BE<span>.</span></Link><p>Curiosity into capability. Ideas into things that work.</p></div><div className="footer-right"><span>© {new Date().getFullYear()} Babalola Emmanuel</span></div></footer></body></html>;
+ return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><header className="site-header"><Link className="wordmark" href="/">BE<span>.</span></Link><SiteNav /></header><main id="main-content">{children}</main><footer className="footer"><div><Link className="wordmark" href="/">BE<span>.</span></Link><p>Curiosity into capability. Ideas into things that work.</p></div><div className="footer-right"><span>© {new Date().getFullYear()} Babalola Emmanuel</span></div></footer></body></html>;
 }
