@@ -1,5 +1,67 @@
 import type {Metadata} from "next";
 import {ArrowUpRight} from "lucide-react";
-export const metadata:Metadata={title:"Projects"};
-const projects=[{num:"01",title:"Smart IoT-based Household Inventory Management System",desc:"A final-year project exploring real-time household inventory monitoring. The concept combines weight sensors to track quantity, RFID to identify items and cloud connectivity for remote access.",stack:["IoT","Weight sensors","RFID","Cloud connectivity"],status:"Final-year project",href:"https://github.com/sheddykid/iot-household-inventory-management",label:"View on GitHub"},{num:"02",title:"UNI-VERSE",desc:"A web-based university learning platform designed to make academic resources easier to access. Features include course materials, lecture notes, past questions, quizzes, flashcards and department-based access.",stack:["Web development","Learning platform","Education"],status:"Live project",href:"https://uni-verse.site/",label:"Visit UNI-VERSE"},{num:"03",title:"Gesture-based Communication Device",desc:"An assistive technology project in development. It uses an ESP32 with motion sensors such as an accelerometer and gyroscope to detect hand gestures and translate them into corresponding outputs.",stack:["ESP32","Accelerometer","Gyroscope","Assistive technology"],status:"In development",href:"https://github.com/sheddykid",label:"GitHub profile"}];
-export default function Projects(){return <><section className="page-hero"><div className="kicker">Selected work</div><h1 className="page-title">Ideas, made<br/>tangible.</h1><p className="page-lead">A selection of academic, personal and ongoing projects across software, connected devices and practical technology.</p></section>{projects.map(p=><div className="content-block" key={p.num}><h3>{p.num} / {p.status}</h3><div><h2 style={{fontSize:27,fontWeight:500,letterSpacing:-1,margin:"0 0 12px"}}>{p.title}</h2><p>{p.desc}</p><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div><p style={{marginTop:22}}><a className="text-link" href={p.href} target="_blank" rel="noreferrer">{p.label} <ArrowUpRight size={13}/></a></p></div></div>)}</>}
+
+export const metadata:Metadata={
+  title:"Projects",
+  description:"Selected software, IoT and assistive-technology projects by Babalola Emmanuel."
+};
+
+const projects=[
+  {
+    num:"01",
+    title:"Smart IoT-based Household Inventory Management System",
+    type:"Final-year project",
+    summary:"A connected system concept for monitoring household inventory in real time, with the goal of making it easier to keep track of items and their quantities.",
+    challenge:"Household stock can be difficult to monitor manually, especially when items are stored away or used frequently.",
+    approach:"The project combines weight sensors to monitor quantity, RFID to identify items and cloud connectivity to make inventory information accessible remotely.",
+    stack:["Internet of Things","Weight sensors","RFID","Cloud connectivity"],
+    href:"https://github.com/sheddykid/iot-household-inventory-management",
+    label:"View project repository"
+  },
+  {
+    num:"02",
+    title:"UNI-VERSE",
+    type:"Live project",
+    summary:"A web-based university learning platform that brings academic resources and study tools together in one place.",
+    challenge:"Students often have to look across different places for course materials, lecture notes and revision resources.",
+    approach:"UNI-VERSE brings together course materials, lecture notes, past questions, quizzes and flashcards, with department-based access and administrative management.",
+    stack:["Web development","Education technology","Learning platform"],
+    href:"https://uni-verse.site/",
+    label:"Visit the live platform"
+  },
+  {
+    num:"03",
+    title:"Gesture-based Communication Device",
+    type:"In development",
+    summary:"An assistive-technology project exploring how hand gestures can be detected and translated into corresponding outputs.",
+    challenge:"The project explores an alternative way to communicate simple messages through recognisable hand gestures.",
+    approach:"An ESP32 works with motion sensors, including an accelerometer and gyroscope, to detect hand movement and map gestures to outputs.",
+    stack:["ESP32","Accelerometer","Gyroscope","Assistive technology"],
+    href:"https://github.com/sheddykid",
+    label:"Explore my GitHub"
+  }
+];
+
+export default function Projects(){
+  return <>
+    <section className="page-hero">
+      <div className="kicker">Selected work</div>
+      <h1 className="page-title">Ideas, made<br/>tangible.</h1>
+      <p className="page-lead">A selection of academic, personal and ongoing projects across software, connected devices and practical technology. Each one reflects a different area I have been exploring.</p>
+    </section>
+    {projects.map(p=><article className="project-detail" key={p.num}>
+      <div className="project-detail-head"><span>{p.num} / PROJECT</span><span>{p.type}</span></div>
+      <div className="project-detail-body">
+        <h2>{p.title}</h2>
+        <p className="project-summary">{p.summary}</p>
+        <div className="project-detail-grid">
+          <section><h3>The problem space</h3><p>{p.challenge}</p></section>
+          <section><h3>Approach</h3><p>{p.approach}</p></section>
+        </div>
+        <div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div>
+        <p className="project-detail-link"><a className="text-link" href={p.href} target="_blank" rel="noreferrer">{p.label} <ArrowUpRight size={13}/></a></p>
+      </div>
+    </article>)}
+    <p className="projects-note">Project descriptions focus on the goals and approaches shared here. Specific implementation details and results can be added as each project is documented further.</p>
+  </>;
+}
