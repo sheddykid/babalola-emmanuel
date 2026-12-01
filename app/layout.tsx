@@ -4,8 +4,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
  title: { default: "Babalola Emmanuel — Engineer & Builder", template: "%s — Babalola Emmanuel" },
+ metadataBase: new URL("https://babalola-emmanuel-ea7y00wrn-sheddykid.vercel.app"),
  description: "The personal website of Babalola Emmanuel — computer engineering graduate, software builder and curious technologist.",
- openGraph: { title: "Babalola Emmanuel", description: "Engineer. Builder. Curious by nature.", type: "website" }
+ robots: { index: true, follow: true },
+ openGraph: { title: "Babalola Emmanuel", description: "Engineer. Builder. Curious by nature.", type: "website", url: "https://babalola-emmanuel-ea7y00wrn-sheddykid.vercel.app" },
+ twitter: { card: "summary", title: "Babalola Emmanuel", description: "Engineer. Builder. Curious by nature." }
 };
 const nav = [{href:"/about",label:"About"},{href:"/journey",label:"Journey"},{href:"/projects",label:"Projects"},{href:"/interests",label:"Beyond tech"},{href:"/contact",label:"Contact"}];
 export default function RootLayout({children}:{children:React.ReactNode}) {
