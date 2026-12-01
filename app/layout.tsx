@@ -2,19 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-
 export const metadata: Metadata = {
-  title: { default: "Babalola Emmanuel — Engineer & Builder", template: "%s — Babalola Emmanuel" },
-  description: "The personal website of Babalola Emmanuel — computer engineering graduate, software builder and curious technologist.",
-  metadataBase: new URL("https://babalolaemmanuel.com"),
-  openGraph: { title: "Babalola Emmanuel", description: "Engineer. Builder. Curious by nature.", type: "website" }
+ title: { default: "Babalola Emmanuel — Engineer & Builder", template: "%s — Babalola Emmanuel" },
+ description: "The personal website of Babalola Emmanuel — computer engineering graduate, software builder and curious technologist.",
+ openGraph: { title: "Babalola Emmanuel", description: "Engineer. Builder. Curious by nature.", type: "website" }
 };
-
 const nav = [{href:"/about",label:"About"},{href:"/journey",label:"Journey"},{href:"/projects",label:"Projects"},{href:"/interests",label:"Beyond tech"},{href:"/contact",label:"Contact"}];
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="en"><body>
-    <header className="site-header"><Link className="wordmark" href="/">BE<span>.</span></Link><nav>{nav.map(n=><Link key={n.href} href={n.href}>{n.label}</Link>)}</nav><Link className="header-cta" href="/contact">Let’s connect <ArrowUpRight size={14}/></Link></header>
-    <main>{children}</main>
-    <footer className="footer"><div><Link className="wordmark" href="/">BE<span>.</span></Link><p>Curiosity into capability. Ideas into things that work.</p></div><div className="footer-right"><span>© {new Date().getFullYear()} Babalola Emmanuel</span><Link href="/admin">Admin</Link></div></footer>
-  </body></html>;
+ return <html lang="en"><body><header className="site-header"><Link className="wordmark" href="/">BE<span>.</span></Link><nav>{nav.map(n=><Link key={n.href} href={n.href}>{n.label}</Link>)}</nav><Link className="header-cta" href="/contact">Let’s connect <ArrowUpRight size={14}/></Link></header><main>{children}</main><footer className="footer"><div><Link className="wordmark" href="/">BE<span>.</span></Link><p>Curiosity into capability. Ideas into things that work.</p></div><div className="footer-right"><span>© {new Date().getFullYear()} Babalola Emmanuel</span><Link href="/admin">Admin</Link></div></footer></body></html>;
 }
