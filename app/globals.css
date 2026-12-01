@@ -58,3 +58,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* Contact page: stack social links directly below their section heading */
 .contact-social-block{grid-template-columns:1fr;gap:20px}
 .contact-social-block .social-list{width:100%;max-width:520px;margin-top:0}
+
+
+/* Accessible skip navigation */
+.skip-link{position:absolute;top:12px;left:12px;z-index:1000;padding:12px 16px;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid #8eaa9e;outline-offset:3px}
