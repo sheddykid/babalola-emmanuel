@@ -19,3 +19,11 @@
 a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:700px){.project-detail{grid-template-columns:1fr;gap:18px;padding:25px 0 38px}.project-detail-grid{grid-template-columns:1fr;gap:18px}.project-summary{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Premium project action links */
+.project-visit-button{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:48px;padding:7px 8px 7px 20px;border-radius:999px;background:#171717;color:#fff;font-size:12px;font-weight:600;letter-spacing:.1px;box-shadow:0 5px 16px rgba(23,23,23,.10);transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.project-visit-button:hover{background:var(--accent);transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,23,23,.16)}
+.project-visit-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#171717;transition:transform .22s ease,background .22s ease,color .22s ease}
+.project-visit-button:hover .project-visit-icon{transform:rotate(45deg);background:#dce8e2;color:var(--accent)}
+.project-visit-button:focus-visible{outline:3px solid #8eaa9e;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.project-visit-button,.project-visit-icon{transition:none}}
