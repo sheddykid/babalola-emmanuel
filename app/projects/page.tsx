@@ -59,7 +59,7 @@ export default function Projects(){
           <section><h3>Approach</h3><p>{p.approach}</p></section>
         </div>
         <div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div>
-        <p className="project-detail-link"><a className="text-link" href={p.href} target="_blank" rel="noreferrer">{p.label} <ArrowUpRight size={13}/></a></p>
+        <p className="project-detail-link"><a className="project-visit-button" href={p.href} target="_blank" rel="noreferrer"><span>{p.label}</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span></a></p>
       </div>
     </article>)}
     <p className="projects-note">Project descriptions focus on the goals and approaches shared here. Specific implementation details and results can be added as each project is documented further.</p>
