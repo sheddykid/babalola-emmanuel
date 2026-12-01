@@ -47,3 +47,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .social-link:hover .social-arrow{transform:translate(2px,-2px);color:var(--accent)}
 .orcid-mark{font-size:14px;font-weight:800;letter-spacing:-1px;color:#a6ce39}
 @media(prefers-reduced-motion:reduce){.social-link,.social-arrow{transition:none}}
+
+/* Page-to-page entrance motion (app/template.tsx remounts on navigation) */
+.page-transition{animation:page-slide-in .42s cubic-bezier(.22,.68,0,1) both;will-change:transform,opacity}
+@keyframes page-slide-in{from{opacity:0;transform:translate3d(24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:700px){.page-transition{animation-duration:.36s}}
+@media(prefers-reduced-motion:reduce){.page-transition{animation:none;will-change:auto}}
