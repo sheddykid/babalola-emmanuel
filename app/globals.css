@@ -55,11 +55,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.page-transition{animation:none;will-change:auto}}
 
 
-/* Wider desktop composition: let contact content use the available canvas */
-@media(min-width:701px){
-  main{max-width:1440px;padding-left:clamp(48px,7vw,112px);padding-right:clamp(48px,7vw,112px)}
-  .site-header,.footer{max-width:1440px;padding-left:clamp(48px,7vw,112px);padding-right:clamp(48px,7vw,112px)}
-  .page-hero{max-width:1000px}
-  .content-block{grid-template-columns:minmax(180px,24%) minmax(0,1fr);gap:clamp(32px,5vw,76px)}
-  .social-list{max-width:none;width:100%}
-}
+/* Contact page: stack social links directly below their section heading */
+.contact-social-block{grid-template-columns:1fr;gap:20px}
+.contact-social-block .social-list{width:100%;max-width:520px;margin-top:0}
