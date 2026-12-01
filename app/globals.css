@@ -74,3 +74,74 @@ nav a{position:relative;padding:8px 0}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
 nav a[aria-current="page"]::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){nav a::after{transition:none}}
+
+
+/* Subtle visual refinement */
+:root{color-scheme:light}
+body{
+  background:
+    radial-gradient(ellipse at 86% 4%,rgba(52,91,80,.055),transparent 34%),
+    var(--paper);
+}
+::selection{background:#dce8e2;color:var(--ink)}
+nav a::after{transform:scaleX(0)}
+nav a:hover::after{transform:scaleX(.45)}
+nav a[aria-current="page"]::after{transform:scaleX(1)}
+nav a{transition:color .2s ease}
+.eyebrow::before,.kicker::before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  margin:0 9px 1px 0;
+  border-radius:50%;
+  background:var(--accent);
+}
+.project-card{
+  border:1px solid rgba(23,23,23,.035);
+  border-radius:3px;
+  box-shadow:0 1px 0 rgba(23,23,23,.015);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.project-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(52,91,80,.16);
+  box-shadow:0 14px 34px rgba(23,23,23,.065);
+}
+.project-card:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.tags span{
+  border-radius:999px;
+  background:rgba(255,255,255,.42);
+}
+.content-block{
+  transition:border-color .2s ease;
+}
+.content-block h3{
+  line-height:1.5;
+}
+.timeline-item:last-child{padding-bottom:0}
+.social-link:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.project-visit-button:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.footer{
+  background:linear-gradient(180deg,transparent,rgba(52,91,80,.018));
+}
+@media(max-width:700px){
+  nav{
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav::-webkit-scrollbar{display:none}
+  .eyebrow::before,.kicker::before{width:5px;height:5px}
+  .project-card:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  nav a,.project-card,.content-block{transition:none}
+}
