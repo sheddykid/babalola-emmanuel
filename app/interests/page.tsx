@@ -1,0 +1,4 @@
+import type {Metadata} from "next";
+export const metadata:Metadata={title:"Beyond Technology"};
+const items=[["Music","A space for sound, expression and discovering different perspectives."],["Sport","Competition, teamwork, discipline and the stories that unfold around sport."],["Entertainment","Film, culture and the creative work that shapes how people connect."]];
+export default function Interests(){return <><section className="page-hero"><div className="kicker">Beyond the technical</div><h1 className="page-title">A broader<br/>perspective.</h1><p className="page-lead">Technology is one part of life. Music, sport and entertainment are among the other interests that keep me curious.</p></section>{items.map(([title,desc],i)=><div className="content-block" key={title}><h3>0{i+1} / {title}</h3><div><p>{desc}</p></div></div>)}</>}
