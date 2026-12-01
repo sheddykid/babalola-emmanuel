@@ -27,3 +27,23 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .project-visit-button:hover .project-visit-icon{transform:rotate(45deg);background:#dce8e2;color:var(--accent)}
 .project-visit-button:focus-visible{outline:3px solid #8eaa9e;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.project-visit-button,.project-visit-icon{transition:none}}
+
+/* Consistent site-wide action links */
+.project-visit-button.button-light{background:transparent;color:var(--ink);border:1px solid #d8d8d2;box-shadow:none}
+.project-visit-button.button-light .project-visit-icon{background:#ecece7}
+.project-visit-button.button-light:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.project-visit-button.button-light:hover .project-visit-icon{background:#fff;color:var(--accent)}
+.compact-action{min-height:42px;padding:5px 6px 5px 16px;gap:18px}
+.compact-action .project-visit-icon{width:30px;height:30px}
+.action-leading-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14)}
+.social-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;max-width:520px}
+.social-link{display:flex;align-items:center;gap:15px;min-height:68px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.social-link:hover{transform:translateY(-2px);border-color:#cbd8d1;box-shadow:0 8px 22px rgba(23,23,23,.06)}
+.social-logo{width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;border-radius:12px;background:#f0f1ed;color:#252525}
+.social-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.social-copy strong{font-size:13px;font-weight:600}
+.social-copy small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.social-arrow{margin-left:auto;color:#888;transition:transform .2s ease,color .2s ease}
+.social-link:hover .social-arrow{transform:translate(2px,-2px);color:var(--accent)}
+.orcid-mark{font-size:14px;font-weight:800;letter-spacing:-1px;color:#a6ce39}
+@media(prefers-reduced-motion:reduce){.social-link,.social-arrow{transition:none}}
