@@ -3,12 +3,25 @@ import {ArrowUpRight} from "lucide-react";
 
 export const metadata:Metadata={
   title:"Projects",
-  description:"Selected software, IoT and assistive-technology projects by Babalola Emmanuel."
+  description:"Selected software, MCP, IoT and assistive-technology projects by Babalola Emmanuel."
 };
 
 const projects=[
   {
     num:"01",
+    title:"GeoLens MCP",
+    type:"Hosted MCP server",
+    summary:"A photo-geolocation research server that analyses photographs to identify plausible locations. GeoLens combines embedded image metadata, Gemini visual analysis, OpenStreetMap place data and Wikimedia Commons reference photographs, returning evidence-backed candidates with uncertainty rather than claiming guaranteed exact coordinates.",
+    challenge:"A photograph may contain useful location clues in its EXIF metadata and visible surroundings, but those clues can be incomplete, stripped or ambiguous. Identifying a plausible place requires combining different kinds of evidence.",
+    approach:"GeoLens provides tools to extract image metadata, identify visible landmarks with Gemini, search for textually relevant Wikimedia Commons reference images, discover places through OpenStreetMap, verify candidate locations and retrieve location details. Its locate_image tool brings the analysis and comparison steps together.",
+    stack:["Python","Model Context Protocol (MCP)","Gemini","OpenStreetMap","Wikimedia Commons"],
+    href:"https://github.com/sheddykid/geolens-mcp",
+    label:"View source on GitHub",
+    hostedHref:"https://geolens-mcp.vercel.app/api/mcp",
+    hostedLabel:"Hosted MCP endpoint"
+  },
+  {
+    num:"02",
     title:"Smart IoT-based Household Inventory Management System",
     type:"Final-year project",
     summary:"A connected system concept for monitoring household inventory in real time, with the goal of making it easier to keep track of items and their quantities.",
@@ -19,7 +32,7 @@ const projects=[
     label:"View project repository"
   },
   {
-    num:"02",
+    num:"03",
     title:"UNI-VERSE",
     type:"Live project",
     summary:"A web-based university learning platform that brings academic resources and study tools together in one place.",
@@ -30,7 +43,7 @@ const projects=[
     label:"Visit the live platform"
   },
   {
-    num:"03",
+    num:"04",
     title:"Gesture-based Communication Device",
     type:"In development",
     summary:"An assistive-technology project exploring how hand gestures can be detected and translated into corresponding outputs.",
@@ -59,7 +72,10 @@ export default function Projects(){
           <section><h3>Approach</h3><p>{p.approach}</p></section>
         </div>
         <div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div>
-        <p className="project-detail-link"><a className="project-visit-button" href={p.href} target="_blank" rel="noreferrer"><span>{p.label}</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span></a></p>
+        <div className="project-detail-link">
+          <a className="project-visit-button" href={p.href} target="_blank" rel="noreferrer"><span>{p.label}</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span></a>
+          {p.hostedHref && <a className="project-visit-button button-light" href={p.hostedHref} target="_blank" rel="noreferrer"><span>{p.hostedLabel}</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span></a>}
+        </div>
       </div>
     </article>)}
     <p className="projects-note">Project descriptions focus on the goals and approaches shared here. Specific implementation details and results can be added as each project is documented further.</p>
