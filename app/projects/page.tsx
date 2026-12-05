@@ -9,6 +9,20 @@ export const metadata:Metadata={
 const projects=[
   {
     num:"01",
+    title:"StockfishVision",
+    type:"Live web application",
+    summary:"A browser-based chess analysis tool combining Stockfish engine evaluation with an interactive chessboard, move suggestions, position editing and screenshot-based position import.",
+    challenge:"Analysing a chess position often involves switching between a board, an engine and tools for setting up or importing positions. Screenshot-based positions can also require manual correction before analysis.",
+    approach:"StockfishVision brings these workflows together. It evaluates positions with Stockfish, displays the top three candidate moves and an evaluation bar, supports move history and Play vs Stockfish, and can import chess screenshots for review in an editable board before analysis. It also supports FEN and PGN, opening identification and selected checkmate-pattern labels.",
+    stack:["HTML","CSS","JavaScript","Stockfish","chess.js","ONNX Runtime Web","Vercel"],
+    href:"https://github.com/sheddykid/StockfishVision",
+    label:"View source on GitHub",
+    hostedHref:"https://stockfishvision.vercel.app/",
+    hostedLabel:"Open live application"
+  },
+
+  {
+    num:"02",
     title:"GeoLens MCP",
     type:"Hosted MCP server",
     summary:"A photo-geolocation research server that analyses photographs to identify plausible locations. GeoLens combines embedded image metadata, Gemini visual analysis, OpenStreetMap place data and Wikimedia Commons reference photographs, returning evidence-backed candidates with uncertainty rather than claiming guaranteed exact coordinates.",
@@ -21,7 +35,7 @@ const projects=[
     hostedLabel:"Hosted MCP endpoint"
   },
   {
-    num:"02",
+    num:"03",
     title:"Smart IoT-based Household Inventory Management System",
     type:"Final-year project",
     summary:"A connected system concept for monitoring household inventory in real time, with the goal of making it easier to keep track of items and their quantities.",
@@ -32,7 +46,7 @@ const projects=[
     label:"View project repository"
   },
   {
-    num:"03",
+    num:"04",
     title:"UNI-VERSE",
     type:"Live project",
     summary:"A web-based university learning platform that brings academic resources and study tools together in one place.",
@@ -43,7 +57,7 @@ const projects=[
     label:"Visit the live platform"
   },
   {
-    num:"04",
+    num:"05",
     title:"Gesture-based Communication Device",
     type:"In development",
     summary:"An assistive-technology project exploring how hand gestures can be detected and translated into corresponding outputs.",
