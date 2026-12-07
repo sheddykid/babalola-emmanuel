@@ -9,8 +9,8 @@ type ChessGame = {
   end_time:number;
   time_class:string;
   rated:boolean;
-  white:{username:string;rating:number};
-  black:{username:string;rating:number};
+  white:{username:string;rating:number;result:string};
+  black:{username:string;rating:number;result:string};
 };
 type RatingPoint = {date:number;rating:number;opponent:string;result:string};
 type Stats = {
@@ -48,7 +48,6 @@ export async function GET() {
       const isWhite = game.white.username.toLowerCase()===ownName;
       const own = isWhite ? game.white : game.black;
       const opponent = isWhite ? game.black : game.white;
-      const resultCode = own === game.white ? game.white.username : game.black.username;
       const result = (isWhite ? game.white.result : game.black.result) ?? "";
       const opponentResult = (isWhite ? game.black.result : game.white.result) ?? "";
       const outcome = result==="win" ? "Win" : result==="agreed" || result==="repetition" || result==="stalemate" || result==="insufficient" ? "Draw" : opponentResult==="win" ? "Loss" : result==="checkmated" || result==="timeout" || result==="resigned" ? "Loss" : "Game";
