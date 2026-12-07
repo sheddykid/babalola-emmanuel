@@ -13,8 +13,8 @@ const formatDate=(value:number)=>new Intl.DateTimeFormat("en-GB",{day:"numeric",
 function RatingChart({title,data}:{title:string;data:TimeControl}) {
   const width=720,height=230,left=54,right=18,top=20,bottom=38;
   const values=data.games.map(game=>game.rating);
-  const min=Math.max(0,Math.floor((Math.min(...values)-50)/50)*50);
-  const max=Math.ceil((Math.max(...values)+50)/50)*50;
+  const min=values.length?Math.max(0,Math.floor((Math.min(...values)-50)/50)*50):0;
+  const max=values.length?Math.ceil((Math.max(...values)+50)/50)*50:100;
   const span=Math.max(100,max-min);
   const x=(index:number)=>left+(data.games.length<=1?0:index/(data.games.length-1))*(width-left-right);
   const y=(rating:number)=>top+(1-(rating-min)/span)*(height-top-bottom);
