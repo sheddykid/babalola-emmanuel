@@ -6,7 +6,6 @@ const API = "https://fantasy.premierleague.com/api";
 
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
 type ClassicLeague = {id:number;name:string;league_type?:string;rank:number|string|null};
-const NIGERIA_LEAGUE_ID = 177;
 type LeagueStanding = {entry:number;rank:number;last_rank:number};
 
 export async function GET() {
@@ -21,7 +20,7 @@ export async function GET() {
     const current = (history.current as FplGameweek[]).filter((week)=>week.overall_rank>0);
     const regionName = String(entry.player_region_name ?? "Nigeria");
     const countryLeagues = (entry.leagues?.classic ?? []) as ClassicLeague[];
-    const countryLeague = countryLeagues.find((league)=>league.id===NIGERIA_LEAGUE_ID)
+    const countryLeague = countryLeagues.find((league)=>league.league_type==="c")
       ?? countryLeagues.find((league)=>league.name.toLowerCase().includes(regionName.toLowerCase()))
       ?? countryLeagues.find((league)=>league.name.toLowerCase().includes("nigeria"));
     let nigeriaRank:number|null = countryLeague?.rank ? Number(countryLeague.rank) : null;
