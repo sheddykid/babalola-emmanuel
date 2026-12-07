@@ -7,6 +7,7 @@ const API = "https://fantasy.premierleague.com/api";
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
 type ClassicLeague = {id:number;name:string;league_type?:string;rank:number|string|null};
 type LeagueStanding = {entry:number;rank:number;last_rank:number};
+const NIGERIA_RANK_PAGE_HINT = 119;
 
 export async function GET() {
   try {
@@ -20,21 +21,25 @@ export async function GET() {
     const current = (history.current as FplGameweek[]).filter((week)=>week.overall_rank>0);
     const regionName = String(entry.player_region_name ?? "Nigeria");
     const countryLeagues = (entry.leagues?.classic ?? []) as ClassicLeague[];
-    const countryLeague = countryLeagues.find((league)=>league.league_type==="c")
-      ?? countryLeagues.find((league)=>league.name.toLowerCase().includes(regionName.toLowerCase()))
-      ?? countryLeagues.find((league)=>league.name.toLowerCase().includes("nigeria"));
-    let nigeriaRank:number|null = countryLeague?.rank ? Number(countryLeague.rank) : null;
+    const countryLeague = countryLeagues.find((league)=>league.name.toLowerCase()==="nigeria")
+      ?? countryLeagues.find((league)=>league.name.toLowerCase().includes(regionName.toLowerCase()));
+    let nigeriaRank:number|null = null;
     let nigeriaRankChange:number|null = null;
-    if (countryLeague && nigeriaRank && Number.isFinite(nigeriaRank)) {
-      const page = Math.max(1,Math.ceil(nigeriaRank/50));
-      const standingsResponse = await fetch(API+"/leagues-classic/"+countryLeague.id+"/standings/?page_standings="+page,{headers,next:{revalidate:3600}});
-      if (standingsResponse.ok) {
-        const standings = await standingsResponse.json();
-        const ownStanding = (standings.standings?.results ?? []).find((row:LeagueStanding)=>row.entry===ENTRY_ID);
-        if (ownStanding) {
-          nigeriaRank = ownStanding.rank;
-          if (ownStanding.last_rank > 0) nigeriaRankChange = ownStanding.last_rank-ownStanding.rank;
-        }
+    if (countryLeague) {
+      let ownStanding:LeagueStanding|undefined;
+      for (let offset=0;offset<=5 && !ownStanding;offset++) {
+        const pages = offset===0 ? [NIGERIA_RANK_PAGE_HINT] : [NIGERIA_RANK_PAGE_HINT-offset,NIGERIA_RANK_PAGE_HINT+offset].filter((page)=>page>0);
+        const pageResults = await Promise.all(pages.map(async(page)=>{
+          const response = await fetch(API+"/leagues-classic/"+countryLeague.id+"/standings/?page_standings="+page,{headers,next:{revalidate:3600}});
+          if (!response.ok) return null;
+          const standings = await response.json();
+          return (standings.standings?.results ?? []).find((row:LeagueStanding)=>row.entry===ENTRY_ID) as LeagueStanding|undefined;
+        }));
+        ownStanding = pageResults.find((row):row is LeagueStanding=>Boolean(row));
+      }
+      if (ownStanding) {
+        nigeriaRank = ownStanding.rank;
+        if (ownStanding.last_rank > 0) nigeriaRankChange = ownStanding.last_rank-ownStanding.rank;
       }
     }
     return NextResponse.json({
