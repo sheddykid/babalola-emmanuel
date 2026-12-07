@@ -14,11 +14,11 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
   const maxRank=Math.max(...weeks.map((week)=>week.overallRank));
   const minLog=Math.log10(Math.max(1,minRank)),maxLog=Math.log10(Math.max(minRank+1,maxRank));
   const x=(index:number)=>left+(weeks.length===1?0:index/(weeks.length-1))*(width-left-right);
-  const y=(rank:number)=>top+(1-(Math.log10(Math.max(1,rank))-minLog)/(maxLog-minLog||1))*(height-top-bottom);
+  const y=(rank:number)=>top+((Math.log10(Math.max(1,rank))-minLog)/(maxLog-minLog||1))*(height-top-bottom);
   const path=weeks.map((week,index)=>(index===0?"M":"L")+" "+x(index)+" "+y(week.overallRank)).join(" ");
   const grid=[0,1,2,3].map((step)=>top+step*(height-top-bottom)/3);
   return <div className="fpl-chart-wrap"><svg className="fpl-chart" viewBox={"0 0 "+width+" "+height} role="img" aria-label="Overall rank by gameweek. Higher points on the chart indicate a better rank.">
-    {grid.map((line,index)=><g key={index}><line x1={left} x2={width-right} y1={line} y2={line} stroke="#e7e9e5" strokeDasharray="3 5"/><text x={left-12} y={line+4} textAnchor="end" fill="#858982" fontSize="11">{formatRank(Math.round(Math.pow(10,maxLog-(index/3)*(maxLog-minLog))))}</text></g>)}
+    {grid.map((line,index)=><g key={index}><line x1={left} x2={width-right} y1={line} y2={line} stroke="#e7e9e5" strokeDasharray="3 5"/><text x={left-12} y={line+4} textAnchor="end" fill="#858982" fontSize="11">{formatRank(Math.round(Math.pow(10,minLog+(index/3)*(maxLog-minLog))))}</text></g>)}
     <path d={path} fill="none" stroke="#345b50" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
     {weeks.map((week,index)=><g key={week.gameweek}><circle cx={x(index)} cy={y(week.overallRank)} r="4.5" fill="#345b50" stroke="#fafaf8" strokeWidth="2"><title>{"GW"+week.gameweek+": overall rank "+formatRank(week.overallRank)}</title></circle><text x={x(index)} y={height-14} textAnchor="middle" fill="#858982" fontSize="11">{"GW"+week.gameweek}</text></g>)}
   </svg><div className="fpl-chart-legend"><span>↑ Better rank</span><span>Rank scale is logarithmic</span></div></div>;
