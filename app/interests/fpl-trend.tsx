@@ -25,21 +25,27 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
 }
 
 export default function FplTrend(){
-  const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState("");
+  const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
   useEffect(()=>{
-    if(!open||data||loading)return;
-    let active=true;setLoading(true);
-    fetch("/api/fpl-history").then(async(response)=>{if(!response.ok)throw new Error("FPL data is temporarily unavailable.");return response.json() as Promise<FplData>;})
-      .then((result)=>{if(active)setData(result);}).catch((reason)=>{if(active)setError(reason instanceof Error?reason.message:"Could not load FPL history.");}).finally(()=>{if(active)setLoading(false);});
-    return ()=>{active=false;};
-  },[open,data,loading]);
+    if(!open||data)return;
+    let active=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
+    setLoading(true);setError("");
+    fetch("/api/fpl-history",{signal:controller.signal})
+      .then(async(response)=>{if(!response.ok)throw new Error("FPL data is temporarily unavailable. Please try again.");return response.json() as Promise<FplData>;})
+      .then((result)=>{if(active)setData(result);})
+      .catch((reason)=>{if(active)setError(reason instanceof Error&&reason.name==="AbortError"?"The FPL request timed out. Please try again.":reason instanceof Error?reason.message:"Could not load FPL history.");})
+      .finally(()=>{clearTimeout(timeout);if(active)setLoading(false);});
+    return ()=>{active=false;controller.abort();clearTimeout(timeout);};
+  },[open,data,retry]);
   const movement=useMemo(()=>{if(!data||data.gameweeks.length<2)return null;return data.gameweeks[0].overallRank-data.gameweeks[data.gameweeks.length-1].overallRank;},[data]);
   return <div className="fpl-trend">
     <button className="project-visit-button compact-action fpl-trigger" type="button" aria-expanded={open} aria-controls="fpl-trend-panel" onClick={()=>setOpen((value)=>!value)}><span>FPL season trend</span><span className="project-visit-icon"><ChevronDown size={17} className={open?"fpl-chevron-open":""}/></span></button>
     {open&&<section id="fpl-trend-panel" className="fpl-panel" aria-live="polite">
       <div className="fpl-panel-heading"><div><span className="fpl-eyebrow"><TrendingUp size={13}/> Season in progress</span><h4>Overall rank journey</h4><p>Your overall position after each completed gameweek.</p></div>{data&&<span className="fpl-live-label"><i/> Live FPL data</span>}</div>
       {loading&&<div className="fpl-loading"><LoaderCircle size={18} className="fpl-spin"/> Loading your FPL history…</div>}
-      {error&&!loading&&<div className="fpl-error">{error} <button type="button" onClick={()=>{setError("");setData(null);}}>Try again</button></div>}
+      {error&&!loading&&<div className="fpl-error">{error} <button type="button" onClick={()=>{setData(null);setRetry((value)=>value+1);}}>Try again</button></div>}
       {data&&!loading&&<><div className="fpl-stats"><div><span>Current overall rank</span><strong>{data.overallRank?"#"+formatRank(data.overallRank):"—"}</strong></div><div><span>Total points</span><strong>{data.totalPoints?formatRank(data.totalPoints):"—"}</strong></div><div><span>Gameweeks tracked</span><strong>{data.gameweeks.length}</strong></div></div>
         {data.gameweeks.length>0?<RankChart weeks={data.gameweeks}/>:<p className="fpl-empty">Your gameweek rank history will appear here once FPL publishes it.</p>}
         {movement!==null&&<p className="fpl-movement">{movement>=0?"Up "+formatRank(movement)+" places":"Down "+formatRank(Math.abs(movement))+" places"} since GW{data.gameweeks[0].gameweek}</p>}
