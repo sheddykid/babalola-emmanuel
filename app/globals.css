@@ -192,3 +192,13 @@ nav a{transition:color .2s ease}
 .chess-rating-card .fpl-chart{min-width:480px}
 @media(min-width:1000px){.chess-rating-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.chess-rating-card{padding:12px}.chess-rating-heading strong{font-size:24px}}
+
+.chess-combined{margin-top:18px;min-width:0}
+.chess-legend{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 12px}
+.chess-legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted,#73776f)}
+.chess-legend-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.chess-legend-item strong{font-size:16px;color:var(--foreground,#20231f);font-weight:650}
+.chess-legend-item small{font-size:11px;color:var(--muted,#73776f)}
+.chess-combined .fpl-chart-wrap{margin-top:4px}
+.chess-combined-svg{min-width:540px}
+@media(max-width:600px){.chess-legend{gap:10px 16px}.chess-legend-item{gap:6px}.chess-legend-item strong{font-size:14px}.chess-combined-svg{min-width:500px}}
