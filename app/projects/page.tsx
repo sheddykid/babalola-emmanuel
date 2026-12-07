@@ -33,8 +33,8 @@ const projects=[
     stack:["Python","Model Context Protocol (MCP)","Gemini","OpenStreetMap","Wikimedia Commons"],
     href:"https://github.com/sheddykid/geolens-mcp",
     label:"Read README & view source",
-    hostedHref:"https://geolens-mcp.vercel.app/api/mcp",
-    hostedLabel:"Connect to hosted MCP (API key required)"
+    hostedHref:"https://github.com/sheddykid/geolens-mcp/blob/main/docs/API_ACCESS.md",
+    hostedLabel:"MCP connection instructions"
   },
   {
     num:"03",
@@ -102,6 +102,6 @@ export default function Projects(){
         </div>
       </div>
     </article>)}
-    <p className="projects-note">Project descriptions focus on the goals and approaches shared here. Specific implementation details and results can be added as each project is documented further.</p>
+    <p className="projects-note">For deeper implementation details, setup instructions and project-specific limitations, see the linked GitHub repositories and documentation.</p>
   </>;
 }
