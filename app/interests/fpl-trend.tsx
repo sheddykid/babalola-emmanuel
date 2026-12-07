@@ -4,7 +4,7 @@ import {useEffect,useMemo,useState} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,ChevronDown,LoaderCircle,Minus,TrendingUp} from "lucide-react";
 
 type Gameweek={gameweek:number;overallRank:number;points:number;totalPoints:number};
-type FplData={manager:string;overallRank:number|null;totalPoints:number|null;gameweeks:Gameweek[];updatedAt:string};
+type FplData={manager:string;overallRank:number|null;nigeriaRank:number|null;nigeriaRankChange:number|null;totalPoints:number|null;gameweeks:Gameweek[];updatedAt:string};
 const PROFILE_URL="https://fantasy.premierleague.com/entry/2451350/history";
 function formatRank(value:number){return new Intl.NumberFormat("en-GB").format(value);}
 
@@ -44,12 +44,12 @@ export default function FplTrend(){
   return <div className="fpl-trend">
     <button className="project-visit-button compact-action fpl-trigger" type="button" aria-expanded={open} aria-controls="fpl-trend-panel" onClick={()=>setOpen((value)=>!value)}><span>FPL season trend</span><span className="project-visit-icon"><ChevronDown size={17} className={open?"fpl-chevron-open":""}/></span></button>
     {open&&<section id="fpl-trend-panel" className="fpl-panel" aria-live="polite">
-      <div className="fpl-panel-heading"><div><span className="fpl-eyebrow"><TrendingUp size={13}/> Season in progress</span><h4>Overall rank journey</h4><p>Your overall position after each completed gameweek.</p></div>{data&&<span className="fpl-live-label"><i/> Live FPL data</span>}</div>
+      <div className="fpl-panel-heading"><div><span className="fpl-eyebrow"><TrendingUp size={13}/> Season in progress</span><h4>Overall rank journey</h4><p>Your overall position after each completed gameweek.</p></div></div>
       {loading&&<div className="fpl-loading"><LoaderCircle size={18} className="fpl-spin"/> Loading your FPL history…</div>}
       {error&&!loading&&<div className="fpl-error">{error} <button type="button" onClick={()=>{setData(null);setRetry((value)=>value+1);}}>Try again</button></div>}
-      {data&&!loading&&<><div className="fpl-stats"><div><span>Current overall rank</span><strong className="fpl-rank-value">{data.overallRank?"#"+formatRank(data.overallRank):"—"}{recentRankChange!==null&&(recentRankChange>0?<span className="fpl-rank-arrow is-up" role="img" aria-label="Rank improved since the previous gameweek"><ArrowUp size={17}/></span>:recentRankChange<0?<span className="fpl-rank-arrow is-down" role="img" aria-label="Rank worsened since the previous gameweek"><ArrowDown size={17}/></span>:<span className="fpl-rank-arrow is-level" role="img" aria-label="Rank unchanged since the previous gameweek"><Minus size={17}/></span>)}</strong></div><div><span>Total points</span><strong>{data.totalPoints?formatRank(data.totalPoints):"—"}</strong></div><div><span>Gameweeks tracked</span><strong>{data.gameweeks.length}</strong></div></div>
+      {data&&!loading&&<><div className="fpl-stats"><div><span>Current overall rank</span><strong className="fpl-rank-value">{data.overallRank?"#"+formatRank(data.overallRank):"—"}{recentRankChange!==null&&(recentRankChange>0?<span className="fpl-rank-arrow is-up" role="img" aria-label="Rank improved since the previous gameweek"><ArrowUp size={17}/></span>:recentRankChange<0?<span className="fpl-rank-arrow is-down" role="img" aria-label="Rank worsened since the previous gameweek"><ArrowDown size={17}/></span>:<span className="fpl-rank-arrow is-level" role="img" aria-label="Rank unchanged since the previous gameweek"><Minus size={17}/></span>)}</strong></div><div><span>Nigeria rank</span><strong className="fpl-rank-value">{data.nigeriaRank?"#"+formatRank(data.nigeriaRank):"—"}{data.nigeriaRankChange!==null&&(data.nigeriaRankChange>0?<span className="fpl-rank-arrow is-up" role="img" aria-label="Nigeria rank improved"><ArrowUp size={17}/></span>:data.nigeriaRankChange<0?<span className="fpl-rank-arrow is-down" role="img" aria-label="Nigeria rank worsened"><ArrowDown size={17}/></span>:<span className="fpl-rank-arrow is-level" role="img" aria-label="Nigeria rank unchanged"><Minus size={17}/></span>)}</strong></div><div><span>Total points</span><strong>{data.totalPoints!==null?formatRank(data.totalPoints):"—"}</strong></div></div>
         {data.gameweeks.length>0?<RankChart weeks={data.gameweeks}/>:<p className="fpl-empty">Your gameweek rank history will appear here once FPL publishes it.</p>}
-        {movement!==null&&<p className="fpl-movement">{movement>=0?"Up "+formatRank(movement)+" places":"Down "+formatRank(Math.abs(movement))+" places"} since GW{data.gameweeks[0].gameweek}</p>}
+        
         <div className="fpl-panel-footer"><span>Data from Fantasy Premier League</span><a href={PROFILE_URL} target="_blank" rel="noreferrer">View my FPL profile <ArrowUpRight size={14}/></a></div></>}
     </section>}
   </div>;
