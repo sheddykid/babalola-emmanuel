@@ -16,7 +16,7 @@ export default function Interests(){
   <section className="content-block">
    <h3>01 / Sports & fantasy football</h3>
    <div>
-    <p>Football is one of the things I enjoy following — from the matches and the competition to the conversations around the game. I also play Fantasy Premier League, where every gameweek brings another chance to test my choices.</p>
+    <p>I follow the Premier League and support Chelsea. Beyond watching the matches, I enjoy the wider conversations, rivalries and competition around football. I also play Fantasy Premier League, where every gameweek gives me another chance to test my decisions and track my progress.</p>
     <FplTrend/>
    </div>
   </section>
