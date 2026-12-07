@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowUpRight} from "lucide-react";
 import FplTrend from "./fpl-trend";
+import ChessTrend from "./chess-trend";
 
 export const metadata:Metadata={title:"Beyond Technology"};
 
@@ -16,10 +17,8 @@ export default function Interests(){
   <section className="content-block">
    <h3>01 / Chess</h3>
    <div>
-    <p>I also play chess. I enjoy the mix of planning, patience and problem-solving that comes with thinking a few moves ahead.</p>
-    <Link className="project-visit-button compact-action" href="https://www.chess.com/member/sheddykid" target="_blank" rel="noreferrer">
-     <span>Find me on Chess.com</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span>
-    </Link>
+    <p>I play Blitz and Bullet chess on Chess.com. I enjoy the mix of planning, patience and quick decision-making that comes with each time control.</p>
+    <ChessTrend/>
    </div>
   </section>
 
