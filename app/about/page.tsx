@@ -7,37 +7,37 @@ export default function About(){
     <section className="page-hero">
       <div className="kicker">A little context</div>
       <h1 className="page-title">Curious about<br/>how things work.</h1>
-      <p className="page-lead">I’m Babalola Emmanuel, a computer engineering graduate interested in technology, engineering and software development. I’m drawn to the space where practical engineering and software meet.</p>
+      <p className="page-lead">I’m Babalola Emmanuel, a computer engineering graduate interested in the way technology moves between an idea, a working system and something useful in everyday life. My interests sit across software development, embedded systems and practical engineering.</p>
     </section>
 
     <div className="content-block">
       <h3>Who I am</h3>
       <div>
-        <p className="body-copy">My background in computer engineering has given me a foundation for understanding how hardware and software work together. I’m interested in building useful things, exploring the systems behind them and developing my skills through hands-on projects.</p>
-        <p className="body-copy">I see this website as more than a professional profile. It is a place to bring together my education, projects, experiences and the interests that make up a fuller picture of who I am.</p>
+        <p className="body-copy">I enjoy understanding how things work, figuring out how different parts fit together and learning by building. Computer engineering gave me a foundation in both hardware and software, and my projects have given me ways to explore that overlap in practice.</p>
+        <p className="body-copy">I’m interested in more than writing code or assembling components in isolation. I like thinking about the complete system: the problem it is meant to solve, the technology behind it and the experience of using it.</p>
       </div>
     </div>
 
     <div className="content-block">
-      <h3>Areas I’m exploring</h3>
+      <h3>What I work on</h3>
       <div>
-        <p>Software development · Embedded systems · Internet of Things · Practical engineering · Emerging technology</p>
-        <p className="body-copy">These interests connect my computer engineering background with my curiosity about the ways technology can solve everyday problems.</p>
+        <p className="body-copy">My work and personal projects have taken me across web applications, chess analysis, photo-geolocation research and an IoT-based household inventory system. They have involved exploring different tools and technologies, learning unfamiliar concepts and working through the practical details that turn an idea into a functioning project.</p>
+        <p>Software development · Embedded systems · Internet of Things · Web technologies · Practical engineering</p>
       </div>
     </div>
 
     <div className="content-block">
-      <h3>Practical experience</h3>
+      <h3>Learning by doing</h3>
       <div>
-        <p className="body-copy">My industrial training experiences introduced me to hands-on technical work, including CCTV installation and configuration, solar panel installation and wiring, burglar alarm systems and door lock installation.</p>
-        <p className="body-copy">They gave me exposure to the practical side of installing, configuring and working with technology beyond the classroom.</p>
+        <p className="body-copy">My industrial training introduced me to hands-on technical work, including CCTV installation and configuration, solar panel installation and wiring, burglar alarm systems and door lock installation.</p>
+        <p className="body-copy">I have also gained ongoing practical experience in an automotive workshop, helping with everyday computer and software issues, Excel, Wi-Fi configuration, technical equipment and basic workshop tasks. These experiences have helped me see how technology supports work outside a conventional computing environment.</p>
       </div>
     </div>
 
     <div className="content-block">
       <h3>Beyond technology</h3>
       <div>
-        <p className="body-copy">Music, sport and entertainment are important parts of my interests outside engineering. They give this personal website another dimension beyond projects, coursework and technical skills.</p>
+        <p className="body-copy">Outside engineering, I follow football and play Fantasy Premier League, enjoy chess, listen to Afrobeats and rap, and keep up with technology and entertainment. These interests are part of the person behind the projects, not just items on a profile.</p>
       </div>
     </div>
 
