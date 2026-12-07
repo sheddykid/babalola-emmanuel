@@ -171,3 +171,8 @@ nav a{transition:color .2s ease}
 .project-image figcaption{padding:10px 12px;font-size:11px;line-height:1.5;color:var(--muted)}
 @media(min-width:1000px){.project-image{flex-basis:min(48%,420px)}}
 @media(max-width:700px){.project-image{flex-basis:85%}.project-image img{aspect-ratio:16/10}}
+
+
+/* Contact email choices: visible labels, private addresses */
+.contact-email-list{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:700px){.contact-email-list{align-items:stretch;flex-direction:column;max-width:260px}}
