@@ -14,7 +14,17 @@ export default function Interests(){
   </section>
 
   <section className="content-block">
-   <h3>01 / Sports & fantasy football</h3>
+   <h3>01 / Chess</h3>
+   <div>
+    <p>I also play chess. I enjoy the mix of planning, patience and problem-solving that comes with thinking a few moves ahead.</p>
+    <Link className="project-visit-button compact-action" href="https://www.chess.com/member/sheddykid" target="_blank" rel="noreferrer">
+     <span>Find me on Chess.com</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span>
+    </Link>
+   </div>
+  </section>
+
+  <section className="content-block">
+   <h3>02 / Sports & fantasy football</h3>
    <div>
     <p>I follow the Premier League and support Chelsea. Beyond watching the matches, I enjoy the wider conversations, rivalries and competition around football. I also play Fantasy Premier League, where every gameweek gives me another chance to test my decisions and track my progress.</p>
     <FplTrend/>
@@ -22,7 +32,7 @@ export default function Interests(){
   </section>
 
   <section className="content-block">
-   <h3>02 / Music</h3>
+   <h3>03 / Music</h3>
    <div>
     <p>My listening leans towards Afrobeats and rap. Some of the artists in my rotation include Asake, Olamide, DaniLeigh, BNXN and Eminem.</p>
     <div className="tags"><span>Afrobeats</span><span>Rap</span><span>Asake</span><span>Olamide</span><span>DaniLeigh</span><span>BNXN</span><span>Eminem</span></div>
@@ -30,19 +40,9 @@ export default function Interests(){
   </section>
 
   <section className="content-block">
-   <h3>03 / Tech entertainment</h3>
+   <h3>04 / Tech entertainment</h3>
    <div>
     <p>I enjoy keeping up with tech entertainment and the content, stories and conversations surrounding technology. It is another way I stay connected to what is happening across the tech world outside my own projects.</p>
-   </div>
-  </section>
-
-  <section className="content-block">
-   <h3>04 / Chess</h3>
-   <div>
-    <p>I also play chess. I enjoy the mix of planning, patience and problem-solving that comes with thinking a few moves ahead.</p>
-    <Link className="project-visit-button compact-action" href="https://www.chess.com/member/sheddykid" target="_blank" rel="noreferrer">
-     <span>Find me on Chess.com</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span>
-    </Link>
    </div>
   </section>
  </>
