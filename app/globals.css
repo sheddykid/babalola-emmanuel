@@ -158,3 +158,7 @@ nav a{transition:color .2s ease}
 @media(prefers-reduced-motion:reduce){.fpl-spin{animation:none}}
 
 .fpl-rank-value{display:inline-flex;align-items:center;gap:7px}.fpl-rank-arrow{display:inline-flex;align-items:center;justify-content:center}.fpl-rank-arrow.is-up{color:#21834b}.fpl-rank-arrow.is-down{color:#c43d3d}.fpl-rank-arrow.is-level{color:#858982}
+
+/* Keep the rank movement indicator on the same line as the rank. */
+.fpl-stats strong.fpl-rank-value{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;align-self:flex-start;gap:7px;white-space:nowrap;width:max-content;max-width:100%}
+.fpl-stats .fpl-rank-arrow{flex:0 0 auto;line-height:1}
