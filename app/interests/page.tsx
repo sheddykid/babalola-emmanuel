@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowUpRight} from "lucide-react";
+import FplTrend from "./fpl-trend";
 
 export const metadata:Metadata={title:"Beyond Technology"};
 
@@ -16,9 +17,7 @@ export default function Interests(){
    <h3>01 / Sports & fantasy football</h3>
    <div>
     <p>Football is one of the things I enjoy following — from the matches and the competition to the conversations around the game. I also play Fantasy Premier League, where every gameweek brings another chance to test my choices.</p>
-    <Link className="project-visit-button compact-action" href="https://fantasy.premierleague.com/en/entry/2451350/event/12" target="_blank" rel="noreferrer">
-     <span>View my fantasy team</span><span className="project-visit-icon"><ArrowUpRight size={16}/></span>
-    </Link>
+    <FplTrend/>
    </div>
   </section>
 
