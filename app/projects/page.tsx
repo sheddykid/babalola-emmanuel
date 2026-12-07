@@ -16,7 +16,7 @@ const projects=[
     approach:"StockfishVision brings these workflows together. It evaluates positions with Stockfish, displays the top three candidate moves and an evaluation bar, supports move history and Play vs Stockfish, and can import chess screenshots for review in an editable board before analysis. It also supports FEN and PGN, opening identification and selected checkmate-pattern labels.",
     stack:["HTML","CSS","JavaScript","Stockfish","chess.js","ONNX Runtime Web","Vercel"],
     href:"https://github.com/sheddykid/StockfishVision",
-    label:"View source on GitHub",
+    label:"Read README & view source",
     hostedHref:"https://stockfishvision.vercel.app/",
     hostedLabel:"Open live application"
   },
@@ -30,7 +30,7 @@ const projects=[
     approach:"GeoLens provides tools to extract image metadata, identify visible landmarks with Gemini, search for textually relevant Wikimedia Commons reference images, discover places through OpenStreetMap, verify candidate locations and retrieve location details. Its locate_image tool brings the analysis and comparison steps together.",
     stack:["Python","Model Context Protocol (MCP)","Gemini","OpenStreetMap","Wikimedia Commons"],
     href:"https://github.com/sheddykid/geolens-mcp",
-    label:"View source on GitHub",
+    label:"Read README & view source",
     hostedHref:"https://geolens-mcp.vercel.app/api/mcp",
     hostedLabel:"Hosted MCP endpoint"
   },
@@ -43,7 +43,7 @@ const projects=[
     approach:"The project combines weight sensors to monitor quantity, RFID to identify items and cloud connectivity to make inventory information accessible remotely.",
     stack:["Internet of Things","Weight sensors","RFID","Cloud connectivity"],
     href:"https://github.com/sheddykid/iot-household-inventory-management",
-    label:"View project repository"
+    label:"Read README & view source"
   },
   {
     num:"04",
