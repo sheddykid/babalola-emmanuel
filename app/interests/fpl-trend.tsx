@@ -20,7 +20,7 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
   return <div className="fpl-chart-wrap"><svg className="fpl-chart" viewBox={"0 0 "+width+" "+height} role="img" aria-label="Overall rank by gameweek. Higher points on the chart indicate a better rank.">
     {grid.map((line,index)=><g key={index}><line x1={left} x2={width-right} y1={line} y2={line} stroke="#e7e9e5" strokeDasharray="3 5"/><text x={left-12} y={line+4} textAnchor="end" fill="#858982" fontSize="11">{formatRank(Math.round(Math.pow(10,minLog+(index/3)*(maxLog-minLog))))}</text></g>)}
     <path d={path} fill="none" stroke="#345b50" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-    {weeks.map((week,index)=><g key={week.gameweek}><circle cx={x(index)} cy={y(week.overallRank)} r="4.5" fill="#345b50" stroke="#fafaf8" strokeWidth="2"><title>{"GW"+week.gameweek+": overall rank "+formatRank(week.overallRank)}</title></circle><text x={x(index)} y={height-14} textAnchor="middle" fill="#858982" fontSize="11">{"GW"+week.gameweek}</text></g>)}
+    {weeks.map((week,index)=><g key={week.gameweek}><circle cx={x(index)} cy={y(week.overallRank)} r="4.5" fill="#345b50" stroke="#fafaf8" strokeWidth="2"><title>{"GW"+week.gameweek+"\nOverall rank: "+formatRank(week.overallRank)+"\nGameweek points: "+formatRank(week.points)+"\nTotal points: "+formatRank(week.totalPoints)}</title></circle><text x={x(index)} y={height-14} textAnchor="middle" fill="#858982" fontSize="11">{"GW"+week.gameweek}</text></g>)}
   </svg><div className="fpl-chart-legend"><span>↑ Better rank</span><span>Rank scale is logarithmic</span></div></div>;
 }
 
