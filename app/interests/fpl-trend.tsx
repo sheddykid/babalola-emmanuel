@@ -39,7 +39,6 @@ export default function FplTrend(){
       .finally(()=>{clearTimeout(timeout);if(active)setLoading(false);});
     return ()=>{active=false;controller.abort();clearTimeout(timeout);};
   },[open,data,retry]);
-  const movement=useMemo(()=>{if(!data||data.gameweeks.length<2)return null;return data.gameweeks[0].overallRank-data.gameweeks[data.gameweeks.length-1].overallRank;},[data]);
   const recentRankChange=useMemo(()=>{if(!data||data.gameweeks.length<2)return null;const previous=data.gameweeks[data.gameweeks.length-2].overallRank;const current=data.gameweeks[data.gameweeks.length-1].overallRank;return previous-current;},[data]);
   return <div className="fpl-trend">
     <button className="project-visit-button compact-action fpl-trigger" type="button" aria-expanded={open} aria-controls="fpl-trend-panel" onClick={()=>setOpen((value)=>!value)}><span>FPL season trend</span><span className="project-visit-icon"><ChevronDown size={17} className={open?"fpl-chevron-open":""}/></span></button>
