@@ -202,3 +202,32 @@ nav a{transition:color .2s ease}
 .chess-combined .fpl-chart-wrap{margin-top:4px}
 .chess-combined-svg{min-width:540px}
 @media(max-width:600px){.chess-legend{gap:10px 16px}.chess-legend-item{gap:6px}.chess-legend-item strong{font-size:14px}.chess-combined-svg{min-width:500px}}
+
+
+/* Full-screen project image viewer */
+.project-image-open{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left}
+.project-image-open img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f3f4f1;transition:filter .2s ease}
+.project-image-open:hover img{filter:brightness(.88)}
+.project-image-expand{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;background:rgba(20,24,22,.78);color:#fff;font-size:11px;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
+.project-image-open:hover .project-image-expand,.project-image-open:focus-visible .project-image-expand{opacity:1;transform:translateY(0)}
+.project-image-open:focus-visible{outline:3px solid var(--accent,#397b58);outline-offset:3px}
+.project-lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:64px 76px 38px;background:rgba(8,10,9,.96);color:#fff}
+.project-lightbox-figure{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;margin:0;gap:14px}
+.project-lightbox-figure img{display:block;max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain}
+.project-lightbox-figure figcaption{display:flex;justify-content:space-between;gap:20px;width:min(100%,900px);font-size:13px;color:rgba(255,255,255,.82)}
+.project-lightbox-figure figcaption span{white-space:nowrap;color:rgba(255,255,255,.58)}
+.project-lightbox-close,.project-lightbox-nav{position:absolute;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background .2s ease}
+.project-lightbox-close:hover,.project-lightbox-nav:hover{background:rgba(255,255,255,.22)}
+.project-lightbox-close{top:18px;right:20px}
+.project-lightbox-nav{top:50%;transform:translateY(-50%)}
+.project-lightbox-prev{left:18px}
+.project-lightbox-next{right:18px}
+@media(max-width:600px){
+ .project-lightbox{padding:64px 12px 30px}
+ .project-lightbox-figure img{max-width:100%;max-height:calc(100vh - 150px)}
+ .project-lightbox-close{top:12px;right:12px}
+ .project-lightbox-prev{left:8px}
+ .project-lightbox-next{right:8px}
+ .project-lightbox-nav{width:38px;height:38px;background:rgba(0,0,0,.45)}
+}
+@media(hover:none){.project-image-expand{opacity:1;transform:none}}
