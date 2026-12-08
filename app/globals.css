@@ -202,3 +202,8 @@ nav a{transition:color .2s ease}
 .chess-combined .fpl-chart-wrap{margin-top:4px}
 .chess-combined-svg{min-width:540px}
 @media(max-width:600px){.chess-legend{gap:10px 16px}.chess-legend-item{gap:6px}.chess-legend-item strong{font-size:14px}.chess-combined-svg{min-width:500px}}
+
+
+/* Responsive, optimised project gallery image frame */
+.project-image-media{position:relative;width:100%;aspect-ratio:16/10;background:#f3f4f1;overflow:hidden}
+.project-image-media img{object-fit:contain}
