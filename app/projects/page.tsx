@@ -1,5 +1,6 @@
 import type {Metadata} from "next";
 import {ArrowUpRight} from "lucide-react";
+import ProjectGallery from "./project-gallery";
 
 export const metadata:Metadata={
   title:"Projects",
@@ -91,7 +92,7 @@ export default function Projects(){
       <div className="project-detail-body">
         <h2>{p.title}</h2>
         <p className="project-summary">{p.summary}</p>
-        {p.images.length>0 && <div className="project-image-gallery">{p.images.map(image=><figure className="project-image" key={image.src}><img src={image.src} alt={image.alt} loading="lazy" /><figcaption>{image.caption}</figcaption></figure>)}</div>}
+        {p.images.length>0 && <ProjectGallery images={p.images}/>}
         <div className="project-detail-grid">
           <section><h3>The problem space</h3><p>{p.challenge}</p></section>
           <section><h3>Approach</h3><p>{p.approach}</p></section>
