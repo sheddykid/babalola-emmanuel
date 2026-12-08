@@ -1,6 +1,6 @@
 import type {Metadata} from "next";
 import {ArrowUpRight,Mail,Github,Linkedin,Instagram,Twitter,Trophy,Brain} from "lucide-react";
-export const metadata:Metadata={title:"Contact"};
+export const metadata:Metadata={title:"Contact",description:"Get in touch with Babalola Emmanuel about opportunities, collaborations, projects or professional connections.",alternates:{canonical:"/contact"}};
 const emails=[
   {name:"Work email",url:"mailto:e.timilehinbabalola@gmail.com"},
   {name:"Personal email",url:"mailto:babulabosman@gmail.com"}
