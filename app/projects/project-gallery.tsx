@@ -2,6 +2,7 @@
 
 import {useEffect,useState} from "react";
 import {createPortal} from "react-dom";
+import Image from "next/image";
 import {ChevronLeft,ChevronRight,X,Maximize2} from "lucide-react";
 
 type GalleryImage={src:string;alt:string;caption:string};
@@ -35,7 +36,7 @@ export default function ProjectGallery({images}:{images:GalleryImage[]}){
     <div className="project-image-gallery">
       {images.map((image,index)=><figure className="project-image" key={image.src}>
         <button className="project-image-open" type="button" onClick={()=>setActive(index)} aria-label={`View ${image.caption} full screen`}>
-          <img src={image.src} alt={image.alt} loading="lazy"/>
+          <span className="project-image-media"><Image src={image.src} alt={image.alt} fill sizes="(max-width: 700px) 85vw, (min-width: 1000px) 420px, 380px" /></span>
           <span className="project-image-expand"><Maximize2 size={15}/> View full screen</span>
         </button>
         <figcaption>{image.caption}</figcaption>
@@ -46,7 +47,7 @@ export default function ProjectGallery({images}:{images:GalleryImage[]}){
         <button className="project-lightbox-close" type="button" onClick={()=>setActive(null)} aria-label="Close full-screen image"><X size={24}/></button>
         {images.length>1&&<button className="project-lightbox-nav project-lightbox-prev" type="button" onClick={event=>{event.stopPropagation();previous()}} aria-label="Previous image"><ChevronLeft size={30}/></button>}
         <figure className="project-lightbox-figure" onClick={event=>event.stopPropagation()}>
-          <img src={images[active].src} alt={images[active].alt} loading="eager" decoding="async"/>
+          <Image className="project-lightbox-image" src={images[active].src} alt={images[active].alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 90vw" priority/>
           <figcaption>{images[active].caption} <span>{active+1} / {images.length}</span></figcaption>
         </figure>
         {images.length>1&&<button className="project-lightbox-nav project-lightbox-next" type="button" onClick={event=>{event.stopPropagation();next()}} aria-label="Next image"><ChevronRight size={30}/></button>}
