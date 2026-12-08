@@ -29,7 +29,7 @@ export default function ProjectGallery({images}:{images:GalleryImage[]}){
   },[active,images.length]);
 
   const previous=()=>setActive(current=>current===null?null:(current-1+images.length)%images.length);
-  const next=()=>setActive(current=>setActive(current===null?null:(current+1)%images.length));
+  const next=()=>setActive(current=>current===null?null:(current+1)%images.length);
 
   return <>
     <div className="project-image-gallery">
