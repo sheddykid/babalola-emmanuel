@@ -168,6 +168,8 @@ nav a{transition:color .2s ease}
 /* Project screenshots */
 .project-image-gallery{display:flex;gap:14px;margin:0 0 30px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c8cec8 transparent;-webkit-overflow-scrolling:touch}
 .project-image{flex:0 0 min(78%,380px);min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#f7f8f5;scroll-snap-align:start}
+.project-image-media{position:relative;display:block;width:100%;aspect-ratio:16/10;background:#f3f4f1;overflow:hidden}
+.project-image-media img{object-fit:contain}
 .project-image img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f3f4f1}
 .project-image figcaption{padding:10px 12px;font-size:11px;line-height:1.5;color:var(--muted)}
 @media(min-width:1000px){.project-image{flex-basis:min(48%,420px)}}
@@ -206,7 +208,8 @@ nav a{transition:color .2s ease}
 
 /* Full-screen project image viewer */
 .project-image-open{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left}
-.project-image-open img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f3f4f1;transition:filter .2s ease}
+.project-image-open .project-image-media{transition:filter .2s ease}
+.project-image-open:hover .project-image-media{filter:brightness(.88)}
 .project-image-open:hover img{filter:brightness(.88)}
 .project-image-expand{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;background:rgba(20,24,22,.78);color:#fff;font-size:11px;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}
 .project-image-open:hover .project-image-expand,.project-image-open:focus-visible .project-image-expand{opacity:1;transform:translateY(0)}
@@ -214,7 +217,7 @@ nav a{transition:color .2s ease}
 /* Portalled to body so page transitions cannot constrain the fixed overlay. */
 .project-lightbox{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;padding:64px 76px 38px;background:rgba(8,10,9,.97);color:#fff;overflow:hidden}
 .project-lightbox-figure{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;margin:0;gap:14px}
-.project-lightbox-figure img{display:block;max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;object-fit:contain}
+.project-lightbox-figure .project-lightbox-image{display:block;max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;object-fit:contain}
 .project-lightbox-figure figcaption{display:flex;justify-content:space-between;gap:20px;width:min(100%,900px);font-size:13px;color:rgba(255,255,255,.82)}
 .project-lightbox-figure figcaption span{white-space:nowrap;color:rgba(255,255,255,.58)}
 .project-lightbox-close,.project-lightbox-nav{position:absolute;z-index:1;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .2s ease}
