@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import FplTrend from "./fpl-trend";
 import ChessTrend from "./chess-trend";
 
-export const metadata:Metadata={title:"Beyond Technology"};
+export const metadata:Metadata={title:"Beyond Technology",description:"A look at Babalola Emmanuel’s interests beyond engineering, including chess, football, Fantasy Premier League, music and technology.",alternates:{canonical:"/interests"}};
 
 export default function Interests(){
  return <>
