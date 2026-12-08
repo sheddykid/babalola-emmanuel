@@ -3,7 +3,8 @@ import {ArrowUpRight} from "lucide-react";
 
 export const metadata:Metadata={
   title:"Projects",
-  description:"Selected software, MCP, IoT and assistive-technology projects by Babalola Emmanuel."
+  description:"Selected software, MCP, IoT and assistive-technology projects by Babalola Emmanuel.",
+  alternates:{canonical:"/projects"}
 };
 
 const projects=[
