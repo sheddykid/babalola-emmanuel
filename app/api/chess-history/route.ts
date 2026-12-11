@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 
 export const revalidate = 43200;
-const USERNAME = "sheddykid";
+const USERNAME = "babularboss";
 const API = "https://api.chess.com/pub";
 const CACHE_SECONDS = 43200;
 
@@ -14,8 +14,7 @@ type ChessGame = {
 };
 type RatingPoint = {date:number;rating:number;opponent:string;result:string};
 type Stats = {
-  chess_blitz?:{last?:{rating?:number}};
-  chess_bullet?:{last?:{rating?:number}};
+  chess_rapid?:{last?:{rating?:number}};
 };
 
 export async function GET() {
@@ -42,29 +41,21 @@ export async function GET() {
       games.push(...((month.games ?? []) as ChessGame[]));
     }
     const ownName = USERNAME.toLowerCase();
-    const points = {blitz:[] as RatingPoint[],bullet:[] as RatingPoint[]};
+    const rapid:RatingPoint[] = [];
     for (const game of games) {
-      if (!game.rated || (game.time_class!=="blitz" && game.time_class!=="bullet")) continue;
+      if (!game.rated || game.time_class!=="rapid") continue;
       const isWhite = game.white.username.toLowerCase()===ownName;
       const own = isWhite ? game.white : game.black;
       const opponent = isWhite ? game.black : game.white;
       const result = (isWhite ? game.white.result : game.black.result) ?? "";
       const opponentResult = (isWhite ? game.black.result : game.white.result) ?? "";
       const outcome = result==="win" ? "Win" : result==="agreed" || result==="repetition" || result==="stalemate" || result==="insufficient" ? "Draw" : opponentResult==="win" ? "Loss" : result==="checkmated" || result==="timeout" || result==="resigned" ? "Loss" : "Game";
-      points[game.time_class as "blitz"|"bullet"].push({
-        date:game.end_time,
-        rating:own.rating,
-        opponent:opponent.username,
-        result:outcome,
-      });
+      rapid.push({date:game.end_time,rating:own.rating,opponent:opponent.username,result:outcome});
     }
-    for (const type of ["blitz","bullet"] as const) {
-      points[type].sort((a,b)=>a.date-b.date);
-      points[type]=points[type].slice(-120);
-    }
+    rapid.sort((a,b)=>a.date-b.date);
+    const recentGames=rapid.slice(-120);
     return NextResponse.json({
-      blitz:{currentRating:stats.chess_blitz?.last?.rating ?? null,games:points.blitz},
-      bullet:{currentRating:stats.chess_bullet?.last?.rating ?? null,games:points.bullet},
+      rapid:{currentRating:stats.chess_rapid?.last?.rating ?? null,games:recentGames},
       updatedAt:new Date().toISOString(),
     },{headers:{"Cache-Control":"public, s-maxage="+CACHE_SECONDS+", stale-while-revalidate=86400"}});
   } catch {
