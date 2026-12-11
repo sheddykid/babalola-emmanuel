@@ -15,7 +15,7 @@ export default function Interests(){
   <section className="content-block">
    <h3>01 / Chess</h3>
    <div>
-    <p>I play Blitz and Bullet chess on Chess.com. I enjoy the mix of planning, patience and quick decision-making that comes with each time control.</p>
+    <p>I play Rapid chess on Chess.com. I enjoy the balance of planning, patience and thoughtful decision-making that the longer time control allows.</p>
     <ChessTrend/>
    </div>
   </section>
