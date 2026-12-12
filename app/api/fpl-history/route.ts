@@ -45,7 +45,7 @@ export async function GET() {
     const overallPage=Math.max(1,Math.ceil(overallRankHint/PAGE_SIZE));
     const [overallStanding,nigeriaStanding]=await Promise.all([
       findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers),
-      countryLeague?findStanding(countryLeague.id,ENTRY_ID,NIGERIA_RANK_PAGE_HINT,headers):Promise.resolve({rank:null,change:null}),
+      findStanding(NIGERIA_LEAGUE_ID,ENTRY_ID,NIGERIA_RANK_PAGE_HINT,headers),
     ]);
     const overallRank=overallStanding.rank??(entry.summary_overall_rank??current.at(-1)?.overall_rank??null);
     const overallRankChange=overallStanding.change??(current.length>0&&overallRank!==null?current[current.length-1].overall_rank-overallRank:null);
