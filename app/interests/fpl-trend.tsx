@@ -1,7 +1,7 @@
 "use client";
 
-import {useEffect,useState} from "react";
-import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,ChevronDown,LoaderCircle,TrendingUp} from "lucide-react";
+import {useEffect,useRef,useState} from "react";
+import {ArrowDown,ArrowUp,ArrowUpRight,ChevronDown,LoaderCircle,TrendingUp} from "lucide-react";
 
 type Gameweek={gameweek:number;overallRank:number;points:number;totalPoints:number};
 type FplData={manager:string;overallRank:number|null;overallRankChange:number|null;nigeriaRank:number|null;nigeriaRankChange:number|null;totalPoints:number|null;gameweeks:Gameweek[];updatedAt:string};
@@ -25,7 +25,7 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
 }
 
 export default function FplTrend(){
-  const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
+  const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);\n  const previousRanks=useRef<{overall:number|null;nigeria:number|null}|null>(null);
   useEffect(()=>{
     if(!open)return;
     let active=true;
@@ -59,10 +59,10 @@ export default function FplTrend(){
       <div className="fpl-panel-heading"><div><span className="fpl-eyebrow"><TrendingUp size={13}/> Season in progress</span><h4>Overall rank journey</h4><p>Your overall position after each completed gameweek.</p></div></div>
       {loading&&<div className="fpl-loading"><LoaderCircle size={18} className="fpl-spin"/> Loading your FPL history…</div>}
       {error&&!loading&&<div className="fpl-error">{error} <button type="button" onClick={()=>{setData(null);setRetry((value)=>value+1);}}>Try again</button></div>}
-      {data&&!loading&&<><div className="fpl-stats"><div><span>Current overall rank</span><strong className="fpl-rank-value">{data.overallRank?"#"+formatRank(data.overallRank):"—"}<span className={"fpl-rank-arrow "+(data.overallRankChange===null?"is-level":data.overallRankChange>0?"is-up":data.overallRankChange<0?"is-down":"is-level")} role="img" aria-label={data.overallRankChange===null?"Overall rank movement unavailable":data.overallRankChange>0?"Overall rank improved by "+formatRank(data.overallRankChange)+" places":data.overallRankChange<0?"Overall rank fell by "+formatRank(Math.abs(data.overallRankChange))+" places":"Overall rank unchanged"}>{data.overallRankChange===null?<ArrowRight size={17}/>:data.overallRankChange>0?<ArrowUp size={17}/>:data.overallRankChange<0?<ArrowDown size={17}/>:<ArrowRight size={17}/>}</span>{data.overallRankChange!==null&&<small className="fpl-rank-movement">{data.overallRankChange>0?"+":""}{formatRank(data.overallRankChange)}</small>}</strong></div><div><span>Nigeria rank</span><strong className="fpl-rank-value">{data.nigeriaRank?"#"+formatRank(data.nigeriaRank):"—"}<span className={"fpl-rank-arrow "+(data.nigeriaRankChange===null?"is-level":data.nigeriaRankChange>0?"is-up":data.nigeriaRankChange<0?"is-down":"is-level")} role="img" aria-label={data.nigeriaRankChange===null?"Nigeria rank movement unavailable":data.nigeriaRankChange>0?"Nigeria rank improved by "+formatRank(data.nigeriaRankChange)+" places":data.nigeriaRankChange<0?"Nigeria rank fell by "+formatRank(Math.abs(data.nigeriaRankChange))+" places":"Nigeria rank unchanged"}>{data.nigeriaRankChange===null?<ArrowRight size={17}/>:data.nigeriaRankChange>0?<ArrowUp size={17}/>:data.nigeriaRankChange<0?<ArrowDown size={17}/>:<ArrowRight size={17}/>}</span>{data.nigeriaRankChange!==null&&<small className="fpl-rank-movement">{data.nigeriaRankChange>0?"+":""}{formatRank(data.nigeriaRankChange)}</small>}</strong></div><div><span>Total points</span><strong>{data.totalPoints!==null?formatRank(data.totalPoints):"—"}</strong></div></div>
+      {data&&!loading&&<><div className="fpl-stats"><div><span>Current overall rank</span><strong className="fpl-rank-value">{data.overallRank?"#"+formatRank(data.overallRank):"—"}<span className={"fpl-rank-arrow "+(data.overallRankChange===null||data.overallRankChange===0?"is-level":data.overallRankChange>0?"is-up":"is-down")} role="img" aria-label={data.overallRankChange===null||data.overallRankChange===0?"No overall rank movement since the previous refresh":data.overallRankChange>0?"Overall rank improved since the previous refresh": "Overall rank worsened since the previous refresh"}>{data.overallRankChange===null||data.overallRankChange===0?null:data.overallRankChange>0?<ArrowUp size={17}/>:<ArrowDown size={17}/>}</span>{data.overallRankChange!==null&&<small className="fpl-rank-movement">{data.overallRankChange>0?"+":""}{formatRank(data.overallRankChange)}</small>}</strong></div><div><span>Nigeria rank</span><strong className="fpl-rank-value">{data.nigeriaRank?"#"+formatRank(data.nigeriaRank):"—"}<span className={"fpl-rank-arrow "+(data.nigeriaRankChange===null||data.nigeriaRankChange===0?"is-level":data.nigeriaRankChange>0?"is-up":"is-down")} role="img" aria-label={data.nigeriaRankChange===null||data.nigeriaRankChange===0?"No Nigeria rank movement since the previous refresh":data.nigeriaRankChange>0?"Nigeria rank improved since the previous refresh":"Nigeria rank worsened since the previous refresh"}>{data.nigeriaRankChange===null||data.nigeriaRankChange===0?null:data.nigeriaRankChange>0?<ArrowUp size={17}/>:<ArrowDown size={17}/>}</span>{data.nigeriaRankChange!==null&&<small className="fpl-rank-movement">{data.nigeriaRankChange>0?"+":""}{formatRank(data.nigeriaRankChange)}</small>}</strong></div><div><span>Total points</span><strong>{data.totalPoints!==null?formatRank(data.totalPoints):"—"}</strong></div></div>
         {data.gameweeks.length>0?<RankChart weeks={data.gameweeks}/>:<p className="fpl-empty">Your gameweek rank history will appear here once FPL publishes it.</p>}
         
-        <div className="fpl-panel-footer"><span>FPL data · refreshes every minute while open</span><a href={PROFILE_URL} target="_blank" rel="noreferrer">View my FPL profile <ArrowUpRight size={14}/></a></div></>}
+        <div className="fpl-panel-footer"><span>FPL data · checks for rank changes every minute while open</span><a href={PROFILE_URL} target="_blank" rel="noreferrer">View my FPL profile <ArrowUpRight size={14}/></a></div></>}
     </section>}
   </div>;
 }
