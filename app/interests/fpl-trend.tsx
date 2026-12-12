@@ -25,7 +25,8 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
 }
 
 export default function FplTrend(){
-  const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);\n  const previousRanks=useRef<{overall:number|null;nigeria:number|null}|null>(null);
+  const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
+  const previousRanks=useRef<{overall:number|null;nigeria:number|null}|null>(null);
   useEffect(()=>{
     if(!open)return;
     let active=true;
