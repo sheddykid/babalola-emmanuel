@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useState} from "react";
 import {ArrowDown,ArrowRight,ArrowUp,ArrowUpRight,ChevronDown,LoaderCircle,TrendingUp} from "lucide-react";
 
 type Gameweek={gameweek:number;overallRank:number;points:number;totalPoints:number};
@@ -27,19 +27,32 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
 export default function FplTrend(){
   const [open,setOpen]=useState(false),[data,setData]=useState<FplData|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
   useEffect(()=>{
-    if(!open||data)return;
+    if(!open)return;
     let active=true;
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),15000);
-    setLoading(true);setError("");
-    fetch("/api/fpl-history",{signal:controller.signal})
-      .then(async(response)=>{if(!response.ok)throw new Error("FPL data is temporarily unavailable. Please try again.");return response.json() as Promise<FplData>;})
-      .then((result)=>{if(active)setData(result);})
-      .catch((reason)=>{if(active)setError(reason instanceof Error&&reason.name==="AbortError"?"The FPL request timed out. Please try again.":reason instanceof Error?reason.message:"Could not load FPL history.");})
-      .finally(()=>{clearTimeout(timeout);if(active)setLoading(false);});
-    return ()=>{active=false;controller.abort();clearTimeout(timeout);};
-  },[open,data,retry]);
-  const recentRankChange=useMemo(()=>{if(!data||data.gameweeks.length<2)return null;const previous=data.gameweeks[data.gameweeks.length-2].overallRank;const current=data.gameweeks[data.gameweeks.length-1].overallRank;return previous-current;},[data]);
+    let firstLoad=true;
+    let controller:AbortController|undefined;
+    let timeout:ReturnType<typeof setTimeout>|undefined;
+    const load=async()=>{
+      controller?.abort();
+      controller=new AbortController();
+      if(firstLoad){setLoading(true);setError("");}
+      timeout=setTimeout(()=>controller?.abort(),20000);
+      try{
+        const response=await fetch("/api/fpl-history",{signal:controller.signal,cache:"no-store"});
+        if(!response.ok)throw new Error("FPL data is temporarily unavailable. Please try again.");
+        const result=await response.json() as FplData;
+        if(active){setData(result);setError("");}
+      }catch(reason){
+        if(active&&firstLoad)setError(reason instanceof Error&&reason.name==="AbortError"?"The FPL request timed out. Please try again.":reason instanceof Error?reason.message:"Could not load FPL history.");
+      }finally{
+        if(timeout)clearTimeout(timeout);
+        if(active&&firstLoad){setLoading(false);firstLoad=false;}
+      }
+    };
+    void load();
+    const interval=setInterval(()=>{void load();},60000);
+    return ()=>{active=false;controller?.abort();if(timeout)clearTimeout(timeout);clearInterval(interval);};
+  },[open,retry]);
   return <div className="fpl-trend">
     <button className="project-visit-button compact-action fpl-trigger" type="button" aria-expanded={open} aria-controls="fpl-trend-panel" onClick={()=>setOpen((value)=>!value)}><span>FPL season trend</span><span className="project-visit-icon"><ChevronDown size={17} className={open?"fpl-chevron-open":""}/></span></button>
     {open&&<section id="fpl-trend-panel" className="fpl-panel" aria-live="polite">
