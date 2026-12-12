@@ -13,8 +13,9 @@ type LeagueStanding = {entry:number;rank:number;last_rank:number};
 type RankResult = {rank:number|null;change:number|null};
 
 async function findStanding(leagueId:number,entryId:number,pageHint:number,headers:Record<string,string>):Promise<RankResult>{
-  for(let offset=0;offset<=2;offset++){
-    const pages=offset===0?[pageHint]:[pageHint-offset,pageHint+offset].filter(page=>page>0);
+  const pagesToCheck=Array.from(new Set([pageHint,...Array.from({length:10},(_,i)=>pageHint-(i+1)),...Array.from({length:10},(_,i)=>pageHint+(i+1))].filter(page=>page>0)));
+  for(let start=0;start<pagesToCheck.length;start+=5){
+    const pages=pagesToCheck.slice(start,start+5);
     const results=await Promise.all(pages.map(async page=>{
       const response=await fetch(API+"/leagues-classic/"+leagueId+"/standings/?page_standings="+page,{headers,cache:"no-store"});
       if(!response.ok)return undefined;
@@ -39,9 +40,11 @@ export async function GET() {
     const current=(history.current as FplGameweek[]).filter(week=>week.overall_rank>0);
     const overallRankHint=Number(entry.summary_overall_rank??current.at(-1)?.overall_rank??1);
     const overallPage=Math.max(1,Math.ceil(overallRankHint/PAGE_SIZE));
+    const nigeriaLeague=(entry.leagues?.classic??[]).find((league:{id:number;rank?:number})=>league.id===NIGERIA_LEAGUE_ID);
+    const nigeriaPage=Math.max(1,Math.ceil(Number(nigeriaLeague?.rank??(NIGERIA_RANK_PAGE_HINT*PAGE_SIZE))/PAGE_SIZE));
     const [overallStanding,nigeriaStanding]=await Promise.all([
       findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers),
-      findStanding(NIGERIA_LEAGUE_ID,ENTRY_ID,NIGERIA_RANK_PAGE_HINT,headers),
+      findStanding(NIGERIA_LEAGUE_ID,ENTRY_ID,nigeriaPage,headers),
     ]);
     const overallRank=overallStanding.rank??(entry.summary_overall_rank??current.at(-1)?.overall_rank??null);
     const overallRankChange=overallStanding.change??(current.length>0&&overallRank!==null?current[current.length-1].overall_rank-overallRank:null);
@@ -49,7 +52,7 @@ export async function GET() {
       manager:entry.player_first_name&&entry.player_last_name?entry.player_first_name+" "+entry.player_last_name:"FPL manager",
       overallRank,
       overallRankChange,
-      nigeriaRank:nigeriaStanding.rank,
+      nigeriaRank:nigeriaStanding.rank??(typeof nigeriaLeague?.rank==="number"?nigeriaLeague.rank:null),
       nigeriaRankChange:nigeriaStanding.change,
       totalPoints:entry.summary_overall_points??current.at(-1)?.total_points??null,
       gameweeks:current.map(week=>({gameweek:week.event,overallRank:week.overall_rank,points:week.points,totalPoints:week.total_points})),
