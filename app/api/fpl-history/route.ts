@@ -9,7 +9,6 @@ const NIGERIA_RANK_PAGE_HINT = 119;
 const PAGE_SIZE = 50;
 
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
-type ClassicLeague = {id:number;name:string;league_type?:string;rank:number|string|null};
 type LeagueStanding = {entry:number;rank:number;last_rank:number};
 type RankResult = {rank:number|null;change:number|null};
 
@@ -38,9 +37,6 @@ export async function GET() {
     if(!historyResponse.ok||!entryResponse.ok)return NextResponse.json({error:"FPL data is temporarily unavailable."},{status:502});
     const [history,entry]=await Promise.all([historyResponse.json(),entryResponse.json()]);
     const current=(history.current as FplGameweek[]).filter(week=>week.overall_rank>0);
-    const countryLeagues=(entry.leagues?.classic??[]) as ClassicLeague[];
-    const countryLeague=countryLeagues.find(league=>league.id===NIGERIA_LEAGUE_ID)
-      ??countryLeagues.find(league=>league.name.toLowerCase()==="nigeria");
     const overallRankHint=Number(entry.summary_overall_rank??current.at(-1)?.overall_rank??1);
     const overallPage=Math.max(1,Math.ceil(overallRankHint/PAGE_SIZE));
     const [overallStanding,nigeriaStanding]=await Promise.all([
