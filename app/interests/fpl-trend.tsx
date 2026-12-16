@@ -11,6 +11,10 @@ function rankDirection(current:number|null,baseline:number|null){
   if(current===null||baseline===null||current===baseline)return "level";
   return current<baseline?"up":"down";
 }
+function previousNigeriaRank(data:FplData|null){
+  if(!data||data.nigeriaRank===null||data.nigeriaRankChange===null)return null;
+  return data.nigeriaRank+data.nigeriaRankChange;
+}
 
 function RankChart({weeks}:{weeks:Gameweek[]}) {
   const width=720,height=270,left=66,right=18,top=20,bottom=42;
@@ -58,7 +62,7 @@ export default function FplTrend(){
     return ()=>{active=false;controller?.abort();if(timeout)clearTimeout(timeout);clearInterval(interval);};
   },[open,retry]);
   const overallDirection=rankDirection(data?.overallRank??null,data?.previousGameweekRank??null);
-  const nigeriaDirection=rankDirection(data?.nigeriaRank??null,data?.nigeriaRank!==null&&data?.nigeriaRankChange!==null&&data?.nigeriaRankChange!==undefined?data.nigeriaRank+data.nigeriaRankChange:null);
+  const nigeriaDirection=rankDirection(data?.nigeriaRank??null,previousNigeriaRank(data));
   return <div className="fpl-trend">
     <button className="project-visit-button compact-action fpl-trigger" type="button" aria-expanded={open} aria-controls="fpl-trend-panel" onClick={()=>setOpen((value)=>!value)}><span>FPL season trend</span><span className="project-visit-icon"><ChevronDown size={17} className={open?"fpl-chevron-open":""}/></span></button>
     {open&&<section id="fpl-trend-panel" className="fpl-panel" aria-live="polite">
