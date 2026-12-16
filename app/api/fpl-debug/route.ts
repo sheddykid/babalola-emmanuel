@@ -15,7 +15,7 @@ export async function GET(){
     if(!entryResponse.ok||!historyResponse.ok)return NextResponse.json({entryStatus:entryResponse.status,historyStatus:historyResponse.status},{status:502});
     const [entry,history]=await Promise.all([entryResponse.json(),historyResponse.json()]);
     const leagues=(entry.leagues?.classic??[]).map((l:any)=>({id:l.id,name:l.name,rank:l.rank,league_type:l.league_type}));
-    const pages=[1,50,75,90,100,110,119,125,130,140,150,175,200];
+    const pages=[225,230,235,236,237,238,239,240,241,242,245,250];
     const pageResults=await Promise.all(pages.map(async page=>{
       try{
         const response=await fetch(API+"/leagues-classic/"+NIGERIA_LEAGUE_ID+"/standings/?page_standings="+page,{headers,cache:"no-store"});
