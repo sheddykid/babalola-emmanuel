@@ -7,12 +7,12 @@ const siteUrl = "https://babalola-emmanuel-sheddykid.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Babalola Emmanuel — Computer Engineer & Software Builder", template: "%s — Babalola Emmanuel" },
+  title: { default: "Babalola Emmanuel — Computer and Software Engineer", template: "%s — Babalola Emmanuel" },
   description: "The personal website of Babalola Emmanuel, a computer engineering graduate and software builder exploring web development, embedded systems, IoT and practical engineering.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   openGraph: {
-    title: "Babalola Emmanuel — Computer Engineer & Software Builder",
+    title: "Babalola Emmanuel — Computer and Software Engineer",
     description: "Explore the projects, experience and interests of Babalola Emmanuel, working across software, hardware and practical engineering.",
     type: "website",
     url: siteUrl,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Babalola Emmanuel — Computer Engineer & Software Builder",
+    title: "Babalola Emmanuel — Computer and Software Engineer",
     description: "Projects, experience and interests across software, hardware and practical engineering.",
     images: ["/opengraph-image"]
   }
