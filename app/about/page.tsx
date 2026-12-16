@@ -45,7 +45,7 @@ export default function About(){
       <h3>Education</h3>
       <div>
         <h3>B.Eng. Computer Engineering</h3>
-        <p>Redeemer’s University · February 2021 – November 2025</p>
+        <p>Redeemer’s University</p>
       </div>
     </div>
   </>;
