@@ -4,7 +4,6 @@ export const revalidate = 0;
 const ENTRY_ID = 2451350;
 const API = "https://fantasy.premierleague.com/api";
 const OVERALL_LEAGUE_ID = 314;
-const NIGERIA_LEAGUE_ID = 177;
 const PAGE_SIZE = 50;
 
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
@@ -47,26 +46,30 @@ export async function GET() {
     const previousGameweek=current.length>1?current.at(-2)!:current.at(-1)??null;
     const overallRankHint=Number(entry.summary_overall_rank??previousGameweek?.overall_rank??1);
     const overallPage=Math.max(1,Math.ceil(overallRankHint/PAGE_SIZE));
-    const regionName=String(entry.player_region_name??"Nigeria");
-    const countryLeagues=(entry.leagues?.classic??[]) as {id:number;name:string;league_type?:string;rank:number|string|null}[];
-    const countryLeague=countryLeagues.find(league=>league.league_type==="c"&&league.name.toLowerCase().includes(regionName.toLowerCase()))
-      ??countryLeagues.find(league=>league.league_type==="c"&&league.name.toLowerCase().includes("nigeria"))
-      ??countryLeagues.find(league=>league.name.toLowerCase().includes("nigeria"));
-    let nigeriaRank:number|null=countryLeague?.rank?Number(countryLeague.rank):null;
+    const countryLeagues=(entry.leagues?.classic??[]) as {id:number;name?:string;league_type?:string;rank:number|string|null}[];
+    // FPL marks the manager's country league with league_type "c".
+    // The league name is not consistently equal to player_region_name, so do not filter by name.
+    const countryLeague=countryLeagues.find(league=>league.league_type==="c")
+      ??countryLeagues.find(league=>(league.name??"").toLowerCase().includes("nigeria"));
+    let nigeriaRank:number|null=null;
     let nigeriaRankChange:number|null=null;
-    if(countryLeague&&nigeriaRank&&Number.isFinite(nigeriaRank)){
-      const nigeriaPage=Math.max(1,Math.ceil(nigeriaRank/PAGE_SIZE));
-      try{
-        const response=await fetch(API+"/leagues-classic/"+countryLeague.id+"/standings/?page_standings="+nigeriaPage,{headers,cache:"no-store"});
-        if(response.ok){
-          const standings=await response.json();
-          const standing=(standings.standings?.results??[]).find((row:LeagueStanding)=>row.entry===ENTRY_ID);
-          if(standing){
-            nigeriaRank=standing.rank??nigeriaRank;
-            nigeriaRankChange=typeof standing.last_rank==="number"&&standing.last_rank>0?standing.last_rank-standing.rank:null;
+    if(countryLeague){
+      const listedRank=Number(countryLeague.rank);
+      if(Number.isFinite(listedRank)&&listedRank>0)nigeriaRank=listedRank;
+      if(nigeriaRank!==null){
+        const nigeriaPage=Math.max(1,Math.ceil(nigeriaRank/PAGE_SIZE));
+        try{
+          const response=await fetch(API+"/leagues-classic/"+countryLeague.id+"/standings/?page_standings="+nigeriaPage,{headers,cache:"no-store"});
+          if(response.ok){
+            const standings=await response.json();
+            const standing=(standings.standings?.results??[]).find((row:LeagueStanding)=>row.entry===ENTRY_ID);
+            if(standing){
+              nigeriaRank=standing.rank??nigeriaRank;
+              nigeriaRankChange=typeof standing.last_rank==="number"&&standing.last_rank>0?standing.last_rank-standing.rank:null;
+            }
           }
-        }
-      }catch{}
+        }catch{}
+      }
     }
     const overallStanding=await findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers);
     const overallRank=overallStanding.rank??(entry.summary_overall_rank??null);
