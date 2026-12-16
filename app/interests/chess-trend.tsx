@@ -12,7 +12,7 @@ const formatRating=(value:number)=>new Intl.NumberFormat("en-GB").format(value);
 const formatDate=(value:number)=>new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short"}).format(new Date(value*1000));
 
 function RapidRatingChart({data}:{data:ChessData}) {
-  const width=Math.max(760,58+20+data.rapid.games.length*34),height=330,left=58,right=20,top=24,bottom=112;
+  const width=720,height=330,left=58,right=20,top=24,bottom=112;
   const games=data.rapid.games.slice(-50);
   if(!games.length)return <p className="chess-empty">No rated Rapid games were found in the recent archive.</p>;
   const ratings=games.map(game=>game.rating);
@@ -26,8 +26,8 @@ function RapidRatingChart({data}:{data:ChessData}) {
     <div className="chess-legend">
       <div className="chess-legend-item"><span className="chess-legend-dot" style={{background:RAPID_COLOR}}/><span>Rapid</span><strong>{data.rapid.currentRating===null?"—":formatRating(data.rapid.currentRating)}</strong><small>{games.length} of last 50 games</small></div>
     </div>
-    <div className="fpl-chart-wrap" style={{overflowX:"auto"}}>
-      <svg className="fpl-chart chess-combined-svg" width={width} style={{width:width+"px",minWidth:width+"px"}} viewBox={"0 0 "+width+" "+height} role="img" aria-label="Chess.com Rapid rating after each of the last 50 rated games">
+    <div className="fpl-chart-wrap chess-chart-viewport">
+      <svg className="fpl-chart chess-combined-svg" width={width} viewBox={"0 0 "+width+" "+height} role="img" aria-label="Chess.com Rapid rating after each of the last 50 rated games">
         {grid.map((rating,index)=><g key={index}><line x1={left} x2={width-right} y1={y(rating)} y2={y(rating)} stroke="#e7e9e5" strokeDasharray="3 5"/><text x={left-10} y={y(rating)+4} textAnchor="end" fill="#858982" fontSize="11">{Math.round(rating)}</text></g>)}
         {games.length>1&&<path d={games.map((game,index)=>(index===0?"M":"L")+" "+x(index)+" "+y(game.rating)).join(" ")} fill="none" stroke={RAPID_COLOR} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>}
         {games.map((game,index)=><g key={game.date+"-"+index}><circle cx={x(index)} cy={y(game.rating)} r="3.7" fill={RAPID_COLOR} stroke="#fafaf8" strokeWidth="1.5"><title>{"Game "+(index+1)+" · "+formatDate(game.date)+"\\nRating: "+formatRating(game.rating)+"\\n"+game.result+" vs "+game.opponent}</title></circle><text transform={"translate("+x(index)+","+(height-bottom+14)+") rotate(-55)"} textAnchor="end" fill="#858982" fontSize="9">{formatDate(game.date)}</text></g>)}
