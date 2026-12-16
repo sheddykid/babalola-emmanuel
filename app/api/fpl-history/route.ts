@@ -5,7 +5,7 @@ const ENTRY_ID = 2451350;
 const API = "https://fantasy.premierleague.com/api";
 const OVERALL_LEAGUE_ID = 314;
 const NIGERIA_LEAGUE_ID = 177;
-const NIGERIA_RANK_PAGE_HINT = 119;
+const NIGERIA_RANK_PAGE_HINT = 237;
 const PAGE_SIZE = 50;
 
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
