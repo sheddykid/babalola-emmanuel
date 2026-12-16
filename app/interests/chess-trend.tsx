@@ -30,9 +30,7 @@ function RapidRatingChart({data}:{data:ChessData}) {
       <svg className="fpl-chart chess-combined-svg" width={width} style={{width:width+"px",minWidth:width+"px"}} viewBox={"0 0 "+width+" "+height} role="img" aria-label="Chess.com Rapid rating after each of the last 50 rated games">
         {grid.map((rating,index)=><g key={index}><line x1={left} x2={width-right} y1={y(rating)} y2={y(rating)} stroke="#e7e9e5" strokeDasharray="3 5"/><text x={left-10} y={y(rating)+4} textAnchor="end" fill="#858982" fontSize="11">{Math.round(rating)}</text></g>)}
         {games.length>1&&<path d={games.map((game,index)=>(index===0?"M":"L")+" "+x(index)+" "+y(game.rating)).join(" ")} fill="none" stroke={RAPID_COLOR} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>}
-        {games.map((game,index)=><g key={game.date+"-"+index}><circle cx={x(index)} cy={y(game.rating)} r="3.7" fill={RAPID_COLOR} stroke="#fafaf8" strokeWidth="1.5"><title>{"Game "+(index+1)+" · "+formatDate(game.date)+"
-Rating: "+formatRating(game.rating)+"
-"+game.result+" vs "+game.opponent}</title></circle><text transform={"translate("+x(index)+","+(height-bottom+14)+") rotate(-55)"} textAnchor="end" fill="#858982" fontSize="9">{formatDate(game.date)}</text></g>)}
+        {games.map((game,index)=><g key={game.date+"-"+index}><circle cx={x(index)} cy={y(game.rating)} r="3.7" fill={RAPID_COLOR} stroke="#fafaf8" strokeWidth="1.5"><title>{"Game "+(index+1)+" · "+formatDate(game.date)+"\\nRating: "+formatRating(game.rating)+"\\n"+game.result+" vs "+game.opponent}</title></circle><text transform={"translate("+x(index)+","+(height-bottom+14)+") rotate(-55)"} textAnchor="end" fill="#858982" fontSize="9">{formatDate(game.date)}</text></g>)}
       </svg>
     </div>
     <p className="chess-chart-note">Each point is one game, spaced evenly. Dates repeat when multiple games were played on the same day. Hover over a point for the opponent, result and rating.</p>
