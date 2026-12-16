@@ -68,6 +68,7 @@ export async function GET() {
         }
       }catch{}
     }
+    const overallStanding=await findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers);
     const overallRank=overallStanding.rank??(entry.summary_overall_rank??null);
     return NextResponse.json({
       manager:entry.player_first_name&&entry.player_last_name?entry.player_first_name+" "+entry.player_last_name:"FPL manager",
