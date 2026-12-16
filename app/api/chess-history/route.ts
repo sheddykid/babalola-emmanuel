@@ -53,7 +53,7 @@ export async function GET() {
       rapid.push({date:game.end_time,rating:own.rating,opponent:opponent.username,result:outcome});
     }
     rapid.sort((a,b)=>a.date-b.date);
-    const recentGames=rapid.slice(-120);
+    const recentGames=rapid.slice(-50);
     return NextResponse.json({
       rapid:{currentRating:stats.chess_rapid?.last?.rating ?? null,games:recentGames},
       updatedAt:new Date().toISOString(),
