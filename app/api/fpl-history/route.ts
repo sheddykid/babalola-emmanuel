@@ -13,14 +13,21 @@ type LeagueStanding = {entry:number;rank:number;last_rank:number};
 type RankResult = {rank:number|null;change:number|null};
 
 async function findStanding(leagueId:number,entryId:number,pageHint:number,headers:Record<string,string>):Promise<RankResult>{
-  const pagesToCheck=Array.from(new Set([pageHint,...Array.from({length:10},(_,i)=>pageHint-(i+1)),...Array.from({length:10},(_,i)=>pageHint+(i+1))].filter(page=>page>0)));
-  for(let start=0;start<pagesToCheck.length;start+=5){
-    const pages=pagesToCheck.slice(start,start+5);
+  const pagesToCheck=Array.from(new Set([
+    pageHint,
+    ...Array.from({length:25},(_,i)=>pageHint-(i+1)),
+    ...Array.from({length:25},(_,i)=>pageHint+(i+1))
+  ].filter(page=>page>0)));
+  // Small batches avoid sending dozens of standings requests to FPL simultaneously.
+  for(let start=0;start<pagesToCheck.length;start+=3){
+    const pages=pagesToCheck.slice(start,start+3);
     const results=await Promise.all(pages.map(async page=>{
-      const response=await fetch(API+"/leagues-classic/"+leagueId+"/standings/?page_standings="+page,{headers,cache:"no-store"});
-      if(!response.ok)return undefined;
-      const standings=await response.json();
-      return (standings.standings?.results??[]).find((row:LeagueStanding)=>row.entry===entryId) as LeagueStanding|undefined;
+      try{
+        const response=await fetch(API+"/leagues-classic/"+leagueId+"/standings/?page_standings="+page,{headers,cache:"no-store"});
+        if(!response.ok)return undefined;
+        const standings=await response.json();
+        return (standings.standings?.results??[]).find((row:LeagueStanding)=>row.entry===entryId) as LeagueStanding|undefined;
+      }catch{return undefined;}
     }));
     const standing=results.find(Boolean);
     if(standing)return {rank:standing.rank??null,change:typeof standing.last_rank==="number"&&standing.last_rank>0?standing.last_rank-standing.rank:null};
@@ -38,23 +45,27 @@ export async function GET() {
     if(!historyResponse.ok||!entryResponse.ok)return NextResponse.json({error:"FPL data is temporarily unavailable."},{status:502});
     const [history,entry]=await Promise.all([historyResponse.json(),entryResponse.json()]);
     const current=(history.current as FplGameweek[]).filter(week=>week.overall_rank>0);
-    const overallRankHint=Number(entry.summary_overall_rank??current.at(-1)?.overall_rank??1);
+    const previousGameweek=current.at(-1)??null;
+    const overallRankHint=Number(entry.summary_overall_rank??previousGameweek?.overall_rank??1);
     const overallPage=Math.max(1,Math.ceil(overallRankHint/PAGE_SIZE));
-    const nigeriaLeague=(entry.leagues?.classic??[]).find((league:{id:number;rank?:number})=>league.id===NIGERIA_LEAGUE_ID);
+    const classicLeagues=(entry.leagues?.classic??[]) as {id:number;name?:string;rank?:number}[];
+    const nigeriaLeague=classicLeagues.find(league=>league.id===NIGERIA_LEAGUE_ID||/nigeria/i.test(league.name??""));
+    const nigeriaLeagueId=nigeriaLeague?.id??NIGERIA_LEAGUE_ID;
     const nigeriaPage=Math.max(1,Math.ceil(Number(nigeriaLeague?.rank??(NIGERIA_RANK_PAGE_HINT*PAGE_SIZE))/PAGE_SIZE));
     const [overallStanding,nigeriaStanding]=await Promise.all([
       findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers),
-      findStanding(NIGERIA_LEAGUE_ID,ENTRY_ID,nigeriaPage,headers),
+      findStanding(nigeriaLeagueId,ENTRY_ID,nigeriaPage,headers),
     ]);
-    const overallRank=overallStanding.rank??(entry.summary_overall_rank??current.at(-1)?.overall_rank??null);
-    const overallRankChange=overallStanding.change??(current.length>0&&overallRank!==null?current[current.length-1].overall_rank-overallRank:null);
+    const overallRank=overallStanding.rank??(entry.summary_overall_rank??null);
+    const nigeriaRank=nigeriaStanding.rank??(typeof nigeriaLeague?.rank==="number"?nigeriaLeague.rank:null);
     return NextResponse.json({
       manager:entry.player_first_name&&entry.player_last_name?entry.player_first_name+" "+entry.player_last_name:"FPL manager",
       overallRank,
-      overallRankChange,
-      nigeriaRank:nigeriaStanding.rank??(typeof nigeriaLeague?.rank==="number"?nigeriaLeague.rank:null),
+      previousGameweekRank:previousGameweek?.overall_rank??null,
+      previousGameweek:previousGameweek?.event??null,
+      nigeriaRank,
       nigeriaRankChange:nigeriaStanding.change,
-      totalPoints:entry.summary_overall_points??current.at(-1)?.total_points??null,
+      totalPoints:entry.summary_overall_points??previousGameweek?.total_points??null,
       gameweeks:current.map(week=>({gameweek:week.event,overallRank:week.overall_rank,points:week.points,totalPoints:week.total_points})),
       updatedAt:new Date().toISOString(),
     },{headers:{"Cache-Control":"no-store, no-cache, must-revalidate","CDN-Cache-Control":"no-store","Vercel-CDN-Cache-Control":"no-store"}});
