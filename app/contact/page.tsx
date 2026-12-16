@@ -12,7 +12,7 @@ const links=[
   {name:"X",url:"https://x.com/sheddykid",Icon:Twitter,handle:"@sheddykid"},
   {name:"ORCID",url:"https://orcid.org/0009-0002-7707-5994",handle:"0009-0002-7707-5994"},
   {name:"Fantasy Premier League",url:"https://fantasy.premierleague.com/en/entry/2451350/event/12",Icon:Trophy,handle:"View my FPL team"},
-  {name:"Chess.com",url:"https://www.chess.com/member/sheddykid",Icon:Brain,handle:"@sheddykid"}
+  {name:"Chess.com",url:"https://www.chess.com/member/babularboss",Icon:Brain,handle:"@babularboss"}
 ];
 export default function Contact(){return <>
   <section className="page-hero">
