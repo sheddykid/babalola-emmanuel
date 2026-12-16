@@ -4,9 +4,13 @@ import {useEffect,useState} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,ChevronDown,LoaderCircle,TrendingUp} from "lucide-react";
 
 type Gameweek={gameweek:number;overallRank:number;points:number;totalPoints:number};
-type FplData={manager:string;overallRank:number|null;overallRankChange:number|null;nigeriaRank:number|null;nigeriaRankChange:number|null;totalPoints:number|null;gameweeks:Gameweek[];updatedAt:string};
-const PROFILE_URL="https://fantasy.premierleague.com/entry/2451350/history";
+type FplData={manager:string;overallRank:number|null;previousGameweekRank:number|null;previousGameweek:number|null;nigeriaRank:number|null;nigeriaRankChange:number|null;totalPoints:number|null;gameweeks:Gameweek[];updatedAt:string};
+const PROFILE_URL="https://fantasy.premierleague.com/entry/2451350/event/12";
 function formatRank(value:number){return new Intl.NumberFormat("en-GB").format(value);}
+function rankDirection(current:number|null,baseline:number|null){
+  if(current===null||baseline===null||current===baseline)return "level";
+  return current<baseline?"up":"down";
+}
 
 function RankChart({weeks}:{weeks:Gameweek[]}) {
   const width=720,height=270,left=66,right=18,top=20,bottom=42;
@@ -41,10 +45,7 @@ export default function FplTrend(){
         const response=await fetch("/api/fpl-history",{signal:controller.signal,cache:"no-store"});
         if(!response.ok)throw new Error("FPL data is temporarily unavailable. Please try again.");
         const result=await response.json() as FplData;
-        if(active){
-          setData(result);
-          setError("");
-        }
+        if(active){setData(result);setError("");}
       }catch(reason){
         if(active&&firstLoad)setError(reason instanceof Error&&reason.name==="AbortError"?"The FPL request timed out. Please try again.":reason instanceof Error?reason.message:"Could not load FPL history.");
       }finally{
@@ -56,16 +57,21 @@ export default function FplTrend(){
     const interval=setInterval(()=>{void load();},60000);
     return ()=>{active=false;controller?.abort();if(timeout)clearTimeout(timeout);clearInterval(interval);};
   },[open,retry]);
+  const overallDirection=rankDirection(data?.overallRank??null,data?.previousGameweekRank??null);
+  const nigeriaDirection=rankDirection(data?.nigeriaRank??null,data?.nigeriaRank!==null&&data?.nigeriaRankChange!==null&&data?.nigeriaRankChange!==undefined?data.nigeriaRank+data.nigeriaRankChange:null);
   return <div className="fpl-trend">
     <button className="project-visit-button compact-action fpl-trigger" type="button" aria-expanded={open} aria-controls="fpl-trend-panel" onClick={()=>setOpen((value)=>!value)}><span>FPL season trend</span><span className="project-visit-icon"><ChevronDown size={17} className={open?"fpl-chevron-open":""}/></span></button>
     {open&&<section id="fpl-trend-panel" className="fpl-panel" aria-live="polite">
       <div className="fpl-panel-heading"><div><span className="fpl-eyebrow"><TrendingUp size={13}/> Season in progress</span><h4>Overall rank journey</h4><p>Your live rank compared with the previous completed gameweek.</p></div></div>
       {loading&&<div className="fpl-loading"><LoaderCircle size={18} className="fpl-spin"/> Loading your FPL history…</div>}
       {error&&!loading&&<div className="fpl-error">{error} <button type="button" onClick={()=>{setData(null);setRetry((value)=>value+1);}}>Try again</button></div>}
-      {data&&!loading&&<><div className="fpl-stats"><div><span>Current overall rank</span><strong className="fpl-rank-value">{data.overallRank?"#"+formatRank(data.overallRank):"—"}<span className={"fpl-rank-arrow "+(data.overallRank===null||data.gameweeks.length===0||data.overallRank===data.gameweeks[data.gameweeks.length-1].overallRank?"is-level":data.overallRank<data.gameweeks[data.gameweeks.length-1].overallRank?"is-up":"is-down")} role="img" aria-label={data.overallRank===null||data.gameweeks.length===0?"Overall rank comparison unavailable":data.overallRank===data.gameweeks[data.gameweeks.length-1].overallRank?"Overall rank matches the previous completed gameweek":data.overallRank<data.gameweeks[data.gameweeks.length-1].overallRank?"Overall rank improved versus the previous completed gameweek":"Overall rank worsened versus the previous completed gameweek"}>{data.overallRank===null||data.gameweeks.length===0||data.overallRank===data.gameweeks[data.gameweeks.length-1].overallRank?null:data.overallRank<data.gameweeks[data.gameweeks.length-1].overallRank?<ArrowUp size={17}/>:<ArrowDown size={17}/>}</span></strong></div><div><span>Nigeria rank</span><strong className="fpl-rank-value">{data.nigeriaRank?"#"+formatRank(data.nigeriaRank):"—"}<span className={"fpl-rank-arrow "+(data.nigeriaRankChange===null||data.nigeriaRankChange===0?"is-level":data.nigeriaRankChange>0?"is-up":"is-down")} role="img" aria-label={data.nigeriaRankChange===null||data.nigeriaRankChange===0?"Nigeria rank comparison unavailable or unchanged":data.nigeriaRankChange>0?"Nigeria rank improved versus the previous recorded rank":"Nigeria rank worsened versus the previous recorded rank"}>{data.nigeriaRankChange===null||data.nigeriaRankChange===0?null:data.nigeriaRankChange>0?<ArrowUp size={17}/>:<ArrowDown size={17}/>}</span></strong></div><div><span>Total points</span><strong>{data.totalPoints!==null?formatRank(data.totalPoints):"—"}</strong></div></div>
+      {data&&!loading&&<><div className="fpl-stats">
+        <div><span>Current overall rank</span><strong className="fpl-rank-value">{data.overallRank?"#"+formatRank(data.overallRank):"—"}<span className={"fpl-rank-arrow "+(overallDirection==="up"?"is-up":overallDirection==="down"?"is-down":"is-level")} role="img" aria-label={overallDirection==="up"?"Overall rank improved versus the previous completed gameweek":overallDirection==="down"?"Overall rank worsened versus the previous completed gameweek":"Overall rank matches the previous completed gameweek"}>{overallDirection==="up"?<ArrowUp size={17}/>:overallDirection==="down"?<ArrowDown size={17}/>:null}</span></strong></div>
+        <div><span>Nigeria rank</span><strong className="fpl-rank-value">{data.nigeriaRank?"#"+formatRank(data.nigeriaRank):"—"}<span className={"fpl-rank-arrow "+(nigeriaDirection==="up"?"is-up":nigeriaDirection==="down"?"is-down":"is-level")} role="img" aria-label={nigeriaDirection==="up"?"Nigeria rank improved versus the previous recorded league rank":nigeriaDirection==="down"?"Nigeria rank worsened versus the previous recorded league rank":"Nigeria rank comparison unavailable or unchanged"}>{nigeriaDirection==="up"?<ArrowUp size={17}/>:nigeriaDirection==="down"?<ArrowDown size={17}/>:null}</span></strong></div>
+        <div><span>Total points</span><strong>{data.totalPoints!==null?formatRank(data.totalPoints):"—"}</strong></div>
+      </div>
         {data.gameweeks.length>0?<RankChart weeks={data.gameweeks}/>:<p className="fpl-empty">Your gameweek rank history will appear here once FPL publishes it.</p>}
-        
-        <div className="fpl-panel-footer"><span>FPL data · rank refreshes every minute while open · overall arrow compares with the previous completed gameweek; Nigeria arrow uses FPL previous-rank data</span><a href={PROFILE_URL} target="_blank" rel="noreferrer">View my FPL profile <ArrowUpRight size={14}/></a></div></>}
+        <div className="fpl-panel-footer"><span>FPL data · rank refreshes every minute while open · overall arrow compares against GW{data.previousGameweek??"—"} final rank; Nigeria arrow uses FPL previous-rank data</span><a href={PROFILE_URL} target="_blank" rel="noreferrer">View my FPL profile <ArrowUpRight size={14}/></a></div></>}
     </section>}
   </div>;
 }
