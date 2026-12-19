@@ -9,7 +9,7 @@ const PAGE_SIZE = 50;
 
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
 type FplEvent = {id:number;is_current:boolean};
-type FplChartWeek = {gameweek:number;overallRank:number;points:number;totalPoints:number;isCurrent?:boolean};
+type FplChartWeek = {gameweek:number;overallRank:number;previousRank:number|null;points:number;totalPoints:number;isCurrent?:boolean};
 type LeagueStanding = {entry:number;rank:number;last_rank:number};
 type ClassicLeague = {id:number;name?:string;rank?:number|null;entry_rank?:number|null;entry_last_rank?:number|null};
 type RankResult = {rank:number|null;change:number|null};
@@ -49,12 +49,20 @@ export async function GET() {
     const [history,entry,bootstrap]=await Promise.all([historyResponse.json(),entryResponse.json(),eventsResponse.json()]);
     const current=(history.current as FplGameweek[]).filter(week=>week.overall_rank>0);
     const previousGameweek=current.length>1?current.at(-2)!:current.at(-1)??null;
-    const gameweeks:FplChartWeek[]=current.map(week=>({gameweek:week.event,overallRank:week.overall_rank,points:week.points,totalPoints:week.total_points}));
+    const gameweeks:FplChartWeek[]=current.map((week,index)=>({
+      gameweek:week.event,
+      overallRank:week.overall_rank,
+      previousRank:current[index-1]?.overall_rank??null,
+      points:week.points,
+      totalPoints:week.total_points,
+    }));
     const activeGameweek=(bootstrap.events as FplEvent[]).find(event=>event.is_current);
     if(activeGameweek&&typeof entry.summary_overall_rank==="number"&&entry.summary_overall_rank>0){
+      const previousRank=gameweeks.filter(week=>week.gameweek<activeGameweek.id).at(-1)?.overallRank??null;
       const liveGameweek={
         gameweek:activeGameweek.id,
         overallRank:entry.summary_overall_rank,
+        previousRank,
         points:entry.summary_event_points??0,
         totalPoints:entry.summary_overall_points??0,
         isCurrent:true,
