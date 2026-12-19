@@ -3,7 +3,7 @@
 import {useEffect,useState} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,ChevronDown,LoaderCircle,TrendingUp} from "lucide-react";
 
-type Gameweek={gameweek:number;overallRank:number;points:number;totalPoints:number};
+type Gameweek={gameweek:number;overallRank:number;points:number;totalPoints:number;isCurrent?:boolean};
 type FplData={manager:string;overallRank:number|null;previousGameweekRank:number|null;previousGameweek:number|null;nigeriaRank:number|null;nigeriaRankChange:number|null;totalPoints:number|null;gameweeks:Gameweek[];updatedAt:string};
 const PROFILE_URL="https://fantasy.premierleague.com/entry/2451350/event/12";
 function formatRank(value:number){return new Intl.NumberFormat("en-GB").format(value);}
@@ -16,8 +16,9 @@ function previousNigeriaRank(data:FplData|null){
   return data.nigeriaRank+data.nigeriaRankChange;
 }
 
-function RankChart({weeks}:{weeks:Gameweek[]}) {
+function RankChart({weeks,liveDirection}:{weeks:Gameweek[];liveDirection:"up"|"down"|"level"}) {
   const width=720,height=270,left=66,right=18,top=20,bottom=42;
+  const liveColor=liveDirection==="up"?"#21834b":liveDirection==="down"?"#c43d3d":"#858982";
   const minRank=Math.min(...weeks.map((week)=>week.overallRank));
   const maxRank=Math.max(...weeks.map((week)=>week.overallRank));
   const minLog=Math.log10(Math.max(1,minRank)),maxLog=Math.log10(Math.max(minRank+1,maxRank));
@@ -28,7 +29,7 @@ function RankChart({weeks}:{weeks:Gameweek[]}) {
   return <div className="fpl-chart-wrap"><svg className="fpl-chart" viewBox={"0 0 "+width+" "+height} role="img" aria-label="Overall rank by gameweek. Higher points on the chart indicate a better rank.">
     {grid.map((line,index)=><g key={index}><line x1={left} x2={width-right} y1={line} y2={line} stroke="#e7e9e5" strokeDasharray="3 5"/><text x={left-12} y={line+4} textAnchor="end" fill="#858982" fontSize="11">{formatRank(Math.round(Math.pow(10,minLog+(index/3)*(maxLog-minLog))))}</text></g>)}
     <path d={path} fill="none" stroke="#345b50" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-    {weeks.map((week,index)=><g key={week.gameweek}><circle cx={x(index)} cy={y(week.overallRank)} r="4.5" fill="#345b50" stroke="#fafaf8" strokeWidth="2"><title>{"GW"+week.gameweek+"\nOverall rank: "+formatRank(week.overallRank)+"\nGameweek points: "+formatRank(week.points)+"\nTotal points: "+formatRank(week.totalPoints)}</title></circle><text x={x(index)} y={height-14} textAnchor="middle" fill="#858982" fontSize="11">{"GW"+week.gameweek}</text></g>)}
+    {weeks.map((week,index)=><g key={week.gameweek}><circle cx={x(index)} cy={y(week.overallRank)} r="4.5" fill={week.isCurrent?liveColor:"#345b50"} stroke="#fafaf8" strokeWidth="2"><title>{"GW"+week.gameweek+"\nOverall rank: "+formatRank(week.overallRank)+"\nGameweek points: "+formatRank(week.points)+"\nTotal points: "+formatRank(week.totalPoints)}</title></circle><text x={x(index)} y={height-14} textAnchor="middle" fill={week.isCurrent?liveColor:"#858982"} fontSize="11">{"GW"+week.gameweek}</text></g>)}
   </svg><div className="fpl-chart-legend"><span>↑ Better rank</span><span>Rank scale is logarithmic</span></div></div>;
 }
 
@@ -74,7 +75,7 @@ export default function FplTrend(){
         <div><span>Nigeria rank</span><strong className="fpl-rank-value">{data.nigeriaRank?"#"+formatRank(data.nigeriaRank):"—"}<span className={"fpl-rank-arrow "+(nigeriaDirection==="up"?"is-up":nigeriaDirection==="down"?"is-down":"is-level")} role="img" aria-label={nigeriaDirection==="up"?"Nigeria rank improved versus the previous recorded league rank":nigeriaDirection==="down"?"Nigeria rank worsened versus the previous recorded league rank":"Nigeria rank comparison unavailable or unchanged"}>{nigeriaDirection==="up"?<ArrowUp size={17}/>:nigeriaDirection==="down"?<ArrowDown size={17}/>:null}</span></strong></div>
         <div><span>Total points</span><strong>{data.totalPoints!==null?formatRank(data.totalPoints):"—"}</strong></div>
       </div>
-        {data.gameweeks.length>0?<RankChart weeks={data.gameweeks}/>:<p className="fpl-empty">Your gameweek rank history will appear here once FPL publishes it.</p>}
+        {data.gameweeks.length>0?<RankChart weeks={data.gameweeks} liveDirection={overallDirection}/>:<p className="fpl-empty">Your gameweek rank history will appear here once FPL publishes it.</p>}
         <div className="fpl-panel-footer"><span>FPL data · rank refreshes every minute while open · overall arrow compares against GW{data.previousGameweek??"—"} final rank; Nigeria arrow uses FPL previous-rank data</span><a href={PROFILE_URL} target="_blank" rel="noreferrer">View my FPL profile <ArrowUpRight size={14}/></a></div></>}
     </section>}
   </div>;
