@@ -5,11 +5,11 @@ const ENTRY_ID = 2451350;
 const API = "https://fantasy.premierleague.com/api";
 const OVERALL_LEAGUE_ID = 314;
 const NIGERIA_LEAGUE_ID = 177;
-const NIGERIA_RANK_PAGE_HINT = 237;
 const PAGE_SIZE = 50;
 
 type FplGameweek = {event:number;points:number;total_points:number;overall_rank:number};
 type LeagueStanding = {entry:number;rank:number;last_rank:number};
+type ClassicLeague = {id:number;name?:string;rank?:number|null;entry_rank?:number|null;entry_last_rank?:number|null};
 type RankResult = {rank:number|null;change:number|null};
 
 async function findStanding(leagueId:number,entryId:number,pageHint:number,headers:Record<string,string>):Promise<RankResult>{
@@ -48,23 +48,22 @@ export async function GET() {
     const previousGameweek=current.length>1?current.at(-2)!:current.at(-1)??null;
     const overallRankHint=Number(entry.summary_overall_rank??previousGameweek?.overall_rank??1);
     const overallPage=Math.max(1,Math.ceil(overallRankHint/PAGE_SIZE));
-    const classicLeagues=(entry.leagues?.classic??[]) as {id:number;name?:string;rank?:number}[];
+    const classicLeagues=(entry.leagues?.classic??[]) as ClassicLeague[];
     const nigeriaLeague=classicLeagues.find(league=>league.id===NIGERIA_LEAGUE_ID||/nigeria/i.test(league.name??""));
-    const nigeriaLeagueId=nigeriaLeague?.id??NIGERIA_LEAGUE_ID;
-    const nigeriaPage=Math.max(1,Math.ceil(Number(nigeriaLeague?.rank??(NIGERIA_RANK_PAGE_HINT*PAGE_SIZE))/PAGE_SIZE));
-    const [overallStanding,nigeriaStanding]=await Promise.all([
-      findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers),
-      findStanding(nigeriaLeagueId,ENTRY_ID,nigeriaPage,headers),
-    ]);
+    const nigeriaRank=[nigeriaLeague?.entry_rank,nigeriaLeague?.rank,nigeriaLeague?.entry_last_rank]
+      .find((rank):rank is number=>typeof rank==="number"&&rank>0)??null;
+    const nigeriaRankChange=typeof nigeriaLeague?.entry_rank==="number"&&nigeriaLeague.entry_rank>0&&typeof nigeriaLeague.entry_last_rank==="number"&&nigeriaLeague.entry_last_rank>0
+      ?nigeriaLeague.entry_last_rank-nigeriaLeague.entry_rank
+      :null;
+    const overallStanding=await findStanding(OVERALL_LEAGUE_ID,ENTRY_ID,overallPage,headers);
     const overallRank=overallStanding.rank??(entry.summary_overall_rank??null);
-    const nigeriaRank=nigeriaStanding.rank??(typeof nigeriaLeague?.rank==="number"?nigeriaLeague.rank:null);
     return NextResponse.json({
       manager:entry.player_first_name&&entry.player_last_name?entry.player_first_name+" "+entry.player_last_name:"FPL manager",
       overallRank,
       previousGameweekRank:previousGameweek?.overall_rank??null,
       previousGameweek:previousGameweek?.event??null,
       nigeriaRank,
-      nigeriaRankChange:nigeriaStanding.change,
+      nigeriaRankChange,
       totalPoints:entry.summary_overall_points??previousGameweek?.total_points??null,
       gameweeks:current.map(week=>({gameweek:week.event,overallRank:week.overall_rank,points:week.points,totalPoints:week.total_points})),
       updatedAt:new Date().toISOString(),
