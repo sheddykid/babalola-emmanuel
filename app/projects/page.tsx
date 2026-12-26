@@ -77,7 +77,7 @@ const projects=[
     stack:["ESP32","Accelerometer","Gyroscope","Assistive technology"],
     href:"https://github.com/sheddykid",
     label:"Explore my GitHub"
-  }
+  },
   {
     num:"06",
     title:"Sheddykid FPL Cortex",
