@@ -78,7 +78,28 @@ const projects=[
     href:"https://github.com/sheddykid",
     label:"Explore my GitHub"
   }
-];
+  {
+    num:"06",
+    title:"Sheddykid FPL Cortex",
+    images:[
+      {src:"/projects/fplcortexoverview.png",alt:"FPL Cortex overview dashboard with Fantasy Premier League team insights",caption:"FPL intelligence overview"},
+      {src:"/projects/fplcortexfixturepage.png",alt:"FPL Cortex fixtures and team analysis page",caption:"Fixtures and team analysis"},
+      {src:"/projects/fplcortexplayercard.png",alt:"FPL Cortex player analysis card",caption:"Player analysis"},
+      {src:"/projects/fplcortexreccomendedtransfer.png",alt:"FPL Cortex recommended transfer analysis",caption:"Transfer recommendations"},
+      {src:"/projects/fplcortexsetpiecepage.png.png",alt:"FPL Cortex set-piece takers and tactical roles page",caption:"Set-piece intelligence"},
+      {src:"/projects/fplcortexsidebar.png",alt:"FPL Cortex navigation sidebar showing its analytics workspace",caption:"Analytics workspace"}
+    ],
+    type:"Live web application and MCP server",
+    summary:"A Fantasy Premier League intelligence platform that brings team management context, player and fixture analysis, transfer research and gameweek planning into one responsive workspace. It also exposes an MCP server with 28 tools for structured FPL research and analysis.",
+    challenge:"FPL decisions involve more than points and fixtures in isolation. Managers need to bring together player form, availability, tactical roles, opponent history, price movement and squad constraints without treating uncertain information as fact.",
+    approach:"FPL Cortex combines an authenticated dashboard with official FPL data ingestion and a dedicated Supabase data schema. Its workspace includes Overview, Gameweek Planner, All Players, Transfers, Fixtures & Teams, Rank & Chips, Injury Watch, Set Pieces and Player Form. Its MCP endpoint exposes 28 tools for player research, comparisons, fixture and team analysis, transfer evaluation, squad optimization, captain and lineup recommendations, chip strategy and authenticated team data. The platform distinguishes sourced data from heuristic recommendations and documents uncertainty where evidence is unavailable.",
+    stack:["TypeScript","Vite","React","Supabase Auth & Postgres","Fantasy Premier League API","Model Context Protocol (MCP)","Vercel"],
+    href:"https://github.com/sheddykid/sheddykid-fpl-cortex",
+    label:"Read README & view source",
+    hostedHref:"https://sheddykid-fpl-cortex.vercel.app/",
+    hostedLabel:"Open live application"
+  },
+]; 
 
 export default function Projects(){
   return <>
